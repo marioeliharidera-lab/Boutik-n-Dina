@@ -227,6 +227,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .uem{overflow-wrap:anywhere;min-width:0}
 .uact{display:flex;gap:8px;margin-top:10px}.uact .btn{margin:0;flex:1;min-height:42px;font-size:14px}
 @media (prefers-reduced-motion:no-preference){.bdg{animation:bpulse 1.6s ease-in-out infinite}@keyframes bpulse{50%{transform:scale(1.15)}}}
+.pill{width:40px;height:40px;padding:0;border-radius:50%;justify-content:center}.pill span{display:none}
+.cbtns{display:flex;justify-content:center;gap:18px}.cbtns a{display:block}.cbtns .ci{width:56px;height:56px}.cbtns .ci svg{width:28px;height:28px}
+.csign{font-family:'Dancing Script',cursive;font-size:17px;display:block}
+.eco{width:48px;height:48px;border-radius:50%;border:2px solid #22a85a;color:#22a85a;background:none;display:grid;place-items:center;margin:0 auto 12px;cursor:pointer}.eco.off{border-color:#e53935;color:#e53935}.eco svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
 </style>
 </head><body>
 <div id="app"></div>
@@ -398,11 +402,10 @@ const ICON_MSG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" st
 const ICON_COPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const CT={fb:'https://web.facebook.com/mario.spiritus.sanctus/',tel:'+261343273992',wa:'https://wa.me/261343273992'};
 function openContact(){
- openSheet('<h3 style="margin-top:0">Me contacter</h3><p class="muted" style="margin:0 0 14px">Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.</p><div class="ctl">'+
-  '<div class="ctw"><a class="ctr" href="'+CT.fb+'" target="_blank" rel="noopener"><span class="ci fb">'+ICON_FB+'</span><span class="ctt"><b>Facebook</b><small data-nt>Mario Spiritus Sanctus</small></span></a></div>'+
-  '<div class="ctw"><a class="ctr" href="tel:'+CT.tel+'"><span class="ci ph">'+ICON_TEL+'</span><span class="ctt"><b>Téléphone</b><small data-nt>'+CT.tel+'</small></span></a><button type="button" class="ic" data-act="copy" data-v="'+CT.tel+'" aria-label="Copier">'+ICON_COPY+'</button></div>'+
-  '<div class="ctw"><a class="ctr" href="'+CT.wa+'" target="_blank" rel="noopener"><span class="ci wa">'+ICON_WA+'</span><span class="ctt"><b>WhatsApp</b><small data-nt>'+CT.tel+'</small></span></a><button type="button" class="ic" data-act="copy" data-v="'+CT.tel+'" aria-label="Copier">'+ICON_COPY+'</button></div></div>'+
-  '<button class="btn ghost" data-act="close" style="margin-top:14px">Fermer</button>');
+  const c=(h,cl,ic,l)=>'<a href="'+h+'" target="_blank" rel="noopener" aria-label="'+l+'"><span class="ci '+cl+'">'+ic+'</span></a>';
+  openSheet('<div class="note" style="display:block">Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.</div><div class="cbtns">'+
+   c(CT.fb,'fb',ICON_FB,'Facebook')+c('tel:'+CT.tel,'ph',ICON_TEL,'Téléphone')+c(CT.wa,'wa',ICON_WA,'WhatsApp')+
+   '</div><button class="btn ghost" data-act="close" aria-label="Fermer" style="margin-top:14px">✕</button>');
 }
 async function copyTxt(v){let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
  toast(ok?'Copié':v)}
@@ -415,6 +418,9 @@ function hash(s){let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCo
 const compact=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0).replace('.',',')+' M':n>=1000?Math.round(n/1000)+' k':String(Math.round(n));
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of [1,2,5,10]){if(v<=m*p)return m*p}return 10*p}
 const PRICES=[];for(let p=500;p<=200000;p+=500)PRICES.push(p);
+const ecoOn=()=>{try{return localStorage.getItem('bd-eco')!=='0'}catch(e){return true}};
+const ecoBtn=()=>'<button type="button" id="eco" class="eco'+(ecoOn()?'':' off')+'" aria-label="'+(ecoOn()?'Économiseur de données activé':'Économiseur de données désactivé')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4M10 20v-8M16 20V8M22 20V4"/>'+(ecoOn()?'':'<path d="M3 3l18 18"/>')+'</svg></button>';
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#eco')))return;try{localStorage.setItem('bd-eco',ecoOn()?'0':'1')}catch(x){}$('#eco').outerHTML=ecoBtn()});
 const priceOpts=sel=>PRICES.map(p=>'<option value="'+p+'"'+(p===sel?' selected':'')+'>'+fmt(p)+'</option>').join('');
 
 /* ---------- Catalogue ---------- */
@@ -430,25 +436,29 @@ const CAT={
   {id:'chauss',label:'Chaussures',subs:['Sandales','Kappa','Kiraro']},
   {id:'sacs',label:'Sacs',subs:['Poketra','Bandoulière','Sac à main','Pochette','Cartable']}]},
  bijou:{label:'Bijouterie',color:'var(--gold)',groups:[
-  {id:'kavina',label:'Kavina',brand:true},{id:'peratra',label:'Peratra',brand:true},{id:'collier',label:'Collier',brand:true}]},
+  {id:'kavina',label:'Kavina',brand:true},{id:'peratra',label:'Peratra',brand:true},{id:'collier',label:'Collier',brand:true},{id:'bracelet',label:'Bracelet',brand:true}]},
  elec:{label:'Électronique',color:'var(--violet)',groups:[
   {id:'son',label:'Son',subs:['Écouteur','Speaker','Casque']},
-  {id:'image',label:'Image',subs:['Écran','Projecteur','Autre']}]}
+  {id:'image',label:'Image',subs:['Écran','Projecteur','Autre']},
+  {id:'trepied',label:'Trépied',subs:[]},{id:'plus',label:'Plus',text:true}]},
+ autres:{label:'Autres',color:'var(--muted)',groups:[{id:'libre',label:'Autres',free:true}]}
 };
 const grp=st=>CAT[st.cat].groups.find(g=>g.id===st.group);
-const PK={v:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:''},
-          s:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:''}};
+const PK={v:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:'',rayon:''},
+          s:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:'',rayon:''}};
 function productOf(st){
   const g=grp(st);const sub=g.subs&&g.subs.length?st.sub:'';let detail='';
-  if(g.brand)detail=[st.marque,st.kara].map(s=>s.trim()).filter(Boolean).join(' · ');
+  if(g.free)detail=[st.rayon,st.text].map(s=>(s||'').trim()).filter(Boolean).join(' · ');
+  else if(g.brand)detail=[st.marque,st.kara].map(s=>s.trim()).filter(Boolean).join(' · ');
   else if(g.text||/^autre/i.test(sub))detail=st.text.trim();
-  const valid=!(g.text||g.brand)||!!detail;
+  const valid=g.free?!!(st.text||'').trim():!(g.text||g.brand)||!!detail;
   return {cat:st.cat,group:g.id,sub,detail,valid,key:[st.cat,g.id,norm(sub),norm(detail)].join('|'),
     label:g.label+(sub?' › '+sub:'')+(detail?' · '+detail:'')};
 }
 function pickerHTML(id){
   const st=PK[id],c=CAT[st.cat],g=grp(st);let h='<div class="seg">';
   for(const k in CAT)h+='<button type="button" class="'+(k===st.cat?'on':'')+'" data-pk="'+id+'" data-f="cat" data-v="'+k+'">'+CAT[k].label+'</button>';
+  if(g.free){const f=(k,l)=>'<div class="field"><label for="'+id+'-'+k+'">'+l+'</label><input id="'+id+'-'+k+'" data-pk="'+id+'" data-f="'+k+'" value="'+esc(st[k]||'')+'" autocomplete="off"></div>';return h+'</div>'+f('rayon','Rayon')+f('text','Produit')}
   h+='</div><div class="field"><label for="'+id+'-group">Rayon</label><select id="'+id+'-group" data-pk="'+id+'" data-f="group">'+
     c.groups.map(x=>'<option value="'+x.id+'"'+(x.id===st.group?' selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div>';
   if(g.subs&&g.subs.length)h+='<div class="field"><label for="'+id+'-sub">Produit</label><select id="'+id+'-sub" data-pk="'+id+'" data-f="sub">'+
@@ -663,7 +673,7 @@ function sbDb(){
     const c=r.collection;if(!ready[c]||!subs[c]||!subs[c].size)return;
     if(pl.eventType==='DELETE'){if(r.id===undefined){reload(c);return}rowsOf(c).delete(r.id)}else rowsOf(c).set(r.id,r.data);
     emit(c)}).subscribe(st=>{if(st==='SUBSCRIBED'){if(nsub++)reloadAll()}})}catch(e){}
-  setInterval(()=>{if(!document.hidden)reloadAll()},180000);
+  setInterval(()=>{if(!document.hidden&&(!ecoOn()||Date.now()-lastSync>=180000))reloadAll()},30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>60000)reloadAll()});
   return {collection(p){return {
     doc(id){id=id||('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));return {id,
@@ -689,7 +699,7 @@ function showAuth(msg){
    (cfg?'<div class="card"><h3>Configuration à faire</h3><p class="muted">Ouvrez le fichier index.html et remplacez SB_URL et SB_KEY par l’adresse et la clé publique de votre projet Supabase.</p></div>':
    '<form class="card" id="auth-form"><h3>Connexion</h3><div class="field"><label for="au-email">E-mail</label><input id="au-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off"></div>'+
    '<div class="field"><label for="au-pass">Mot de passe</label><input id="au-pass" type="password" autocomplete="current-password"></div>'+
-   '<div class="err" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div><button class="btn" id="au-btn" type="submit">Se connecter</button><button type="button" class="btn ghost" id="au-new">Créer un compte</button></form>')+'<div class="foot">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</div></div>';
+   '<div class="err" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div><button class="btn" id="au-btn" type="submit">Se connecter</button><button type="button" class="btn ghost" id="au-new">Créer un compte</button></form>')+'<div class="foot">Copyright © Produit Dérivé de Isa-IA<span class="csign">By Mario Eliharidera</span></div></div>';
 }
 function signupForm(){
   const f=(id,l,t)=>'<div class="field"><label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+t+'" autocapitalize="off"></div>';
@@ -785,7 +795,7 @@ function paint(){
   $('#app').innerHTML=
    '<header class="top"><div class="wrap"><div class="brand"><small>MORAMANGA</small><b>Boutik’n Dina</b></div>'+
    '<div class="hbtns"><button type="button" class="pill" data-act="contact" aria-label="Me contacter">'+ICON_MSG+'<span>Me contacter</span></button>'+flagBtn()+'</div></div><span id="neon" aria-hidden="true"></span></header>'+
-   '<div id="net"></div><div id="scroll"><main class="wrap" id="view"></main><footer class="foot wrap">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</footer></div>'+
+   '<div id="net"></div><div id="scroll"><main class="wrap" id="view"></main><footer class="foot wrap">Copyright © Produit Dérivé de Isa-IA<span class="csign">By Mario Eliharidera</span></footer></div>'+
    '<nav class="tabbar" aria-label="Sections"><div class="wrap">'+TABS.map(t=>
      '<button data-tab="'+t[0]+'" id="tb-'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg>'+t[1]+(t[0]==='compte'||t[0]==='profil'?'<i class="bdg" id="bd-'+t[0]+'" hidden></i>':'')+'</button>').join('')+'</div></nav>';
   setTab(S.tab);
@@ -821,6 +831,7 @@ function shell(t){
   if(t==='stock')return '<h2>Stock</h2><div class="card"><h3>Nouvel arrivage</h3><div id="pk-s"></div>'+
     '<div class="row2"><div class="field"><label for="s-qty">Quantité reçue</label><input id="s-qty" type="number" inputmode="numeric" min="1" value="1"></div>'+
     '<div class="field"><label for="s-buy">Prix d’achat unitaire (Ar)</label><input id="s-buy" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div></div>'+
+    '<div class="field"><label for="s-sell">Prix de vente unitaire (Ar)</label><input id="s-sell" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div>'+
     '<button class="btn" data-act="arrive">Ajouter au stock</button></div><div class="chips" id="s-chips"></div><div id="s-list"></div>';
   if(t==='dep')return '<h2>Dépenses</h2><div class="card"><div class="seg" id="e-seg"></div>'+
     '<div class="field"><label for="e-label">Libellé</label><input id="e-label" list="e-sugg" autocomplete="off"><datalist id="e-sugg"></datalist></div>'+
@@ -834,7 +845,7 @@ function shell(t){
     '<div class="field"><label for="p-tel">Numéro de téléphone</label><input id="p-tel" type="tel" inputmode="tel" autocomplete="tel"></div>'+
     '<div class="field"><label for="p-pdv">Point de vente</label><input id="p-pdv"></div><button class="btn" data-act="saveprofil">Enregistrer mon profil</button></div>'+
     '<h3>Message privé</h3><div class="card"><div class="msgs" id="chat-list-p"></div><form class="chat-form" data-send="p"><input id="chat-in-p" placeholder="Écrire à l’administrateur" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>'+
-    '<div class="note"><b>Économiseur de données</b> · Activé en permanence<br><small>Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l’application est en arrière-plan.</small></div>'+'<button class="btn ghost" data-tab="admin"><span>Espace administrateur</span><i class="bdg inl" id="bd-adm" hidden></i></button><button class="btn danger" data-act="logout">Se déconnecter</button>';
+    ecoBtn()+'<button class="btn ghost" data-tab="admin"><span>Espace administrateur</span><i class="bdg inl" id="bd-adm" hidden></i></button><button class="btn danger" data-act="logout">Se déconnecter</button>';
   if(t==='admin'){
     if(!S.admin)return '<h2>Espace administrateur</h2><div class="card"><div class="field"><label for="a-user">Pseudo</label><input id="a-user" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'+
       '<div class="field"><label for="a-pass">Mot de passe</label><input id="a-pass" type="password" inputmode="numeric" autocomplete="new-password"></div><div class="err" id="a-err" role="alert"></div><button class="btn" data-act="alogin">Se connecter</button></div>';
@@ -919,6 +930,8 @@ function uSInfo(){
   const el=$('#sinfo');if(!el)return;const p=productOf(PK.v);
   if(!p.valid){el.textContent='Saisissez la marque ou le nom de l’article.';return}
   const s=S.stock.find(x=>x.key===p.key);
+  const pr=$('#v-price');
+  if(pr&&s&&s.sell&&pr.dataset.k!==p.key+s.sell){pr.dataset.k=p.key+s.sell;if(![...pr.options].some(o=>+o.value===s.sell))pr.add(new Option(fmt(s.sell),s.sell));pr.value=s.sell;uVTotal()}
   el.innerHTML=s?'<span class="badge '+(s.qty<=0?'bad':s.qty<=2?'warn':'ok')+'">'+s.qty+' en stock</span><span>Prix d’achat '+ar(s.buy)+'</span>':
     '<span class="badge warn">Hors stock</span><span>Produit absent du stock : le bénéfice ne sera pas calculé.</span>';
 }
@@ -949,27 +962,28 @@ async function sell(){
 function stBadge(q){return q<=0?'<span class="badge bad">Rupture</span>':q<=2?'<span class="badge warn">Bientôt épuisé</span>':'<span class="badge ok">Disponible</span>'}
 function uStock(){
   if(!$('#s-list'))return;
-  const f=[['all','Tous'],['textile','Textile'],['bijou','Bijouterie'],['elec','Électronique'],['alerte','Alertes']];
+  const f=[['all','Tous'],['textile','Textile'],['bijou','Bijouterie'],['elec','Électronique'],['autres','Autres']];
   $('#s-chips').innerHTML=f.map(x=>'<button class="'+(S.sf===x[0]?'on':'')+'" data-act="sfilter" data-v="'+x[0]+'">'+x[1]+'</button>').join('');
   let l=S.stock.slice();
-  if(S.sf==='alerte')l=l.filter(s=>s.qty<=2);else if(S.sf!=='all')l=l.filter(s=>s.cat===S.sf);
+  if(S.sf!=='all')l=l.filter(s=>s.cat===S.sf);
   l.sort((a,b)=>a.cat===b.cat?a.label.localeCompare(b.label,'fr'):a.cat.localeCompare(b.cat));
   $('#s-list').innerHTML=l.length?'<div class="rows">'+l.map(s=>'<button class="rowi" data-act="stockedit" data-id="'+esc(s.id)+'"><span class="t">'+esc(s.label)+'</span><span class="r big">'+s.qty+'</span>'+
-    '<span class="muted small">'+CAT[s.cat].label+' · achat '+ar(s.buy)+'</span><span class="r">'+stBadge(s.qty)+'</span></button>').join('')+'</div>':
+    '<span class="muted small">'+CAT[s.cat].label+' · achat '+ar(s.buy)+(s.sell?' · vente '+ar(s.sell):'')+'</span><span class="r">'+stBadge(s.qty)+'</span></button>').join('')+'</div>':
     '<div class="empty">'+(S.stock.length?'Aucun produit dans ce filtre.':'Le stock est vide. Ajoutez votre premier arrivage ci-dessus.')+'</div>';
 }
 async function arrive(){
   if(busy)return;const p=productOf(PK.s);
   if(!p.valid){toast('Saisissez la marque ou le nom de l’article');return}
-  const qty=Math.round(+$('#s-qty').value||0),buy=Math.round(+$('#s-buy').value||0);
+  const qty=Math.round(+$('#s-qty').value||0),buy=Math.round(+$('#s-buy').value||0),sell=Math.round(+$('#s-sell').value||0);
   if(qty<1){toast('Indiquez la quantité reçue');return}
   if(!buy){toast('Indiquez le prix d’achat');return}
+  if(!sell){toast('Indiquez le prix de vente');return}
   busy=true;
   try{
     const ex=S.stock.find(x=>x.key===p.key);
-    if(ex)await db.collection('stock').doc(ex.id).update({qty:ex.qty+qty,buy,ts:Date.now()});
-    else await db.collection('stock').doc('p'+hash(p.key)).set({cat:p.cat,group:p.group,sub:p.sub,detail:p.detail,key:p.key,label:p.label,qty,buy,ts:Date.now()});
-    $('#s-qty').value=1;$('#s-buy').value='';toast('Arrivage ajouté au stock');
+    if(ex)await db.collection('stock').doc(ex.id).update({qty:ex.qty+qty,buy,sell,ts:Date.now()});
+    else await db.collection('stock').doc('p'+hash(p.key)).set({cat:p.cat,group:p.group,sub:p.sub,detail:p.detail,key:p.key,label:p.label,qty,buy,sell,ts:Date.now()});
+    $('#s-qty').value=1;$('#s-buy').value='';$('#s-sell').value='';toast('Arrivage ajouté au stock');
   }catch(e){toast('Ajout impossible. Réessayez.')}
   busy=false;
 }
