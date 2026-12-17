@@ -217,6 +217,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .subtabs{display:flex;gap:6px;margin:0 0 12px}
 .sub{flex:1 1 0;min-width:0;min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 4px}
 .sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.subtabs .sub{min-height:72px;border-radius:16px;font-size:14px}
 .sub.on{border-color:var(--neon);color:var(--accent);box-shadow:0 0 10px var(--glow)}
 .mhead{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}
 .mname{flex:1;min-width:0;text-align:left;font-weight:800;font-size:16px;border:1.5px solid var(--neon);border-radius:12px;background:var(--surface);cursor:pointer;padding:0 14px;min-height:44px;overflow-wrap:anywhere;box-shadow:0 0 10px var(--glow)}
@@ -534,7 +535,7 @@ function updBadges(){
   const m=unreadTotal();
   setB('#bd-compte',newSaleCount());setB('#bd-profil',m);setB('#bd-adm',m);setB('#bd-msg',m);
 }
-const admSubs=()=>[['stats','Chiffres'],['msg','Message privé'],['users','Comptes']];
+const admSubs=()=>[['stats','Chiffres'],['msg','Message privé'],['users','Personnel']];
 function paintAdmSub(){
   const el=$('#adm-sub');if(!el)return;
   el.innerHTML=admSubs().map(x=>'<button type="button" class="sub'+(S.asub===x[0]?' on':'')+'" data-act="asub" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+(x[0]==='msg'?'<i class="bdg inl" id="bd-msg" hidden></i>':'')+'</button>').join('');
@@ -561,7 +562,7 @@ function renderAdmMsg(force){
   if(S.achat){
     const p=ps.find(x=>x.id===S.achat)||{id:S.achat,name:'Sans nom'};
     el.innerHTML='<div class="mhead"><button type="button" class="mname" data-act="chatwith" data-id="'+esc(p.id)+'" data-nt="1"><span data-nt>'+esc(p.name)+'</span></button><button type="button" class="ic" data-act="chatclose" aria-label="Fermer le message">✕</button></div>'+
-     '<div class="card"><div class="msgs" id="chat-list-a"></div><form class="chat-form" data-send="a"><input id="chat-in-a" placeholder="Votre message" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>';
+     '<div class="card"><button type="button" class="btn ghost" id="day-sum">Résumé de la vente du jour</button><div class="msgs" id="chat-list-a"></div><form class="chat-form" data-send="a"><input id="chat-in-a" placeholder="Votre message" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>';
     renderMsgs();
   }else{
     el.innerHTML=ps.length?'<div class="rows">'+ps.map(p=>'<button type="button" class="rowi mrow" data-act="chatwith" data-id="'+esc(p.id)+'"><span class="t" data-nt>'+esc(p.name)+'</span><span class="r">'+(p.n?'<i class="bdg inl">'+(p.n>9?'9+':p.n)+'</i>':'')+'</span>'+(p.email?'<span class="muted small" data-nt>'+esc(p.email)+'</span>':'')+(p.banned?'<span class="badge bad">Banni</span>':'')+'</button>').join('')+'</div>':
@@ -589,15 +590,30 @@ function renderAdmUsers(force){
   if(S.usersErr)h+='<div class="note">Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).<br><small data-nt>'+esc(S.usersErr)+'</small></div>';
   h+=S.users.map(u=>{
     const em=(u.email||'').toLowerCase(),ps=PSEUDO_CODE[em]||u.pseudo||'';
-    const st=u.is_admin?'<span class="badge ok">Admin</span>':u.banned?'<span class="badge bad">Banni</span>':'<span class="badge ok">Actif</span>';
+    const v=S.vendors.find(x=>x.id===u.user_id)||{},wait=u.approved===false&&!u.is_admin,mine=S.sales.filter(x=>x.vid===u.user_id),
+      td=mine.filter(x=>x.day===TODAY),mo=mine.filter(x=>monthOf(x.day)===TODAY.slice(0,7)),tot=a=>ar(sum(a,x=>x.price*x.qty)),id=esc(u.user_id);
+    const st=wait?'<span class="badge bad">En attente</span>':u.is_admin?'<span class="badge ok">Admin</span>':u.banned?'<span class="badge bad">Banni</span>':'<span class="badge ok">Actif</span>';
     const last=dFR(u.last_sign_in_at);
     return '<div class="card ucard"><div class="utop"><b class="uem" data-nt>'+esc(u.email||'—')+'</b>'+st+'</div>'+
      '<div class="small">Pseudo : <b>'+(ps?'<span data-nt>'+esc(ps)+'</span>':'Libre')+'</b></div>'+
+     '<div class="small">Téléphone : <span data-nt>'+esc(v.tel||u.tel||'—')+'</span></div><div class="small">Mot de passe : ••••••</div>'+
+     '<div class="sum small" style="margin:8px 0"><span>Ventes aujourd’hui ('+td.length+')</span><span class="num">'+tot(td)+'</span><span>Ventes du mois ('+mo.length+')</span><span class="num">'+tot(mo)+'</span></div>'+
      '<div class="muted small">'+(last?'Dernière connexion : '+last:'Jamais connecté')+'</div>'+
-     '<div class="uact"><button type="button" class="btn ghost" data-act="upseudo" data-id="'+esc(u.user_id)+'">Pseudo</button>'+
+     '<div class="uact">'+(wait?'<button type="button" class="btn" data-act="uok" data-id="'+id+'">Approuver</button>':'')+
+     '<button type="button" class="btn ghost" data-act="chatwith" data-id="'+id+'">Message</button><button type="button" class="btn ghost" data-act="upass" data-id="'+id+'">Mot de passe</button><button type="button" class="btn ghost" data-act="upseudo" data-id="'+esc(u.user_id)+'">Pseudo</button>'+
      (u.is_admin?'':'<button type="button" class="btn '+(u.banned?'ghost':'danger')+'" data-act="uban" data-id="'+esc(u.user_id)+'" data-ban="'+(u.banned?'0':'1')+'">'+(u.banned?'Rétablir':'Bannir')+'</button>')+'</div></div>'}).join('');
   if(!S.users.length&&!S.usersErr)h+='<div class="empty">Aucun compte.</div>';
   el.innerHTML=h;
+}
+async function approveUser(id){
+  try{const r=await sb.rpc('admin_approve',{target:id});if(r.error)throw r.error;toast('Compte approuvé');await loadUsers(true)}catch(e){toast('Action impossible')}
+}
+function passSheet(id){
+  openSheet('<h3 style="margin-top:0">Nouveau mot de passe</h3><div class="field"><input id="pw-in" type="password" autocomplete="new-password" placeholder="6 caractères minimum"></div><button class="btn" data-act="pwsave" data-id="'+esc(id)+'">Enregistrer</button><button class="btn ghost" data-act="close">Fermer</button>');
+}
+async function savePass(id){
+  const p=$('#pw-in').value;if(p.length<6){toast('6 caractères minimum');return}
+  try{const r=await sb.rpc('admin_set_password',{target:id,p});if(r.error)throw r.error;closeSheet();toast('Mot de passe modifié')}catch(e){toast('Action impossible')}
 }
 async function banUser(t){
   if(busy)return;const id=t.dataset.id,flag=t.dataset.ban==='1';
@@ -622,7 +638,7 @@ async function checkStatus(){
     if(r&&r.data&&r.data.banned)await banLock()}catch(e){}
 }
 function resync(){loadAdminMsgs();checkStatus()}
-async function banLock(){started=false;try{await sb.auth.signOut()}catch(e){}showAuth('Votre accès est suspendu. Contactez l’administrateur.')}
+async function banLock(msg){started=false;try{await sb.auth.signOut()}catch(e){}showAuth(msg||'Votre accès est suspendu. Contactez l’administrateur.')}
 /* ---------- Supabase : connexion et données ---------- */
 const TBL='records';
 function sbDb(){
@@ -673,13 +689,37 @@ function showAuth(msg){
    (cfg?'<div class="card"><h3>Configuration à faire</h3><p class="muted">Ouvrez le fichier index.html et remplacez SB_URL et SB_KEY par l’adresse et la clé publique de votre projet Supabase.</p></div>':
    '<form class="card" id="auth-form"><h3>Connexion</h3><div class="field"><label for="au-email">E-mail</label><input id="au-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off"></div>'+
    '<div class="field"><label for="au-pass">Mot de passe</label><input id="au-pass" type="password" autocomplete="current-password"></div>'+
-   '<div class="err" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div><button class="btn" id="au-btn" type="submit">Se connecter</button></form>')+'<div class="foot">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</div></div>';
+   '<div class="err" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div><button class="btn" id="au-btn" type="submit">Se connecter</button><button type="button" class="btn ghost" id="au-new">Créer un compte</button></form>')+'<div class="foot">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</div></div>';
+}
+function signupForm(){
+  const f=(id,l,t)=>'<div class="field"><label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+t+'" autocapitalize="off"></div>';
+  $('#auth-form').outerHTML='<div class="card" id="su"><h3>Créer un compte</h3>'+f('su-ps','Pseudo','text')+f('su-tel','Numéro de téléphone','tel')+f('su-em','E-mail','email')+f('su-pw','Mot de passe (6 caractères minimum)','password')+'<div class="err" id="su-err" role="alert"></div><button type="button" class="btn" id="su-ok">Envoyer la demande</button><button type="button" class="btn ghost" id="su-back">Retour</button></div>';
+}
+async function signup(b){
+  const v=i=>$('#'+i).value.trim(),er=$('#su-err'),ps=v('su-ps'),tel=v('su-tel'),em=v('su-em'),pw=$('#su-pw').value;
+  if(!ps||!tel||!em||pw.length<6){er.textContent='Remplissez tous les champs (mot de passe : 6 caractères minimum).';return}
+  b.disabled=true;er.textContent='';
+  try{
+    if(!await ensureSb())throw new Error('réseau');
+    const r=await sb.auth.signUp({email:em,password:pw,options:{data:{pseudo:ps,tel}}});
+    if(r.error)throw r.error;
+    if(r.data&&r.data.session)await sb.auth.signOut();
+    showAuth('Demande envoyée. Attendez l’approbation de l’administrateur.');
+  }catch(e){b.disabled=false;er.textContent='Création impossible. '+((e&&e.message)||'')}
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#au-new,#su-ok,#su-back,#day-sum');if(!t)return;
+  if(t.id==='au-new')signupForm();else if(t.id==='su-ok')signup(t);else if(t.id==='su-back')showAuth();else daySummary()});
+function daySummary(){
+  const i=$('#chat-in-a');if(!i)return;
+  const ts=S.sales.filter(x=>x.day===TODAY&&x.vid===S.achat);
+  i.value='Résumé du '+dFR(new Date())+' : '+ts.length+' vente(s), '+fmt(sum(ts,x=>x.qty))+' article(s), total '+ar(sum(ts,x=>x.price*x.qty));
 }
 function hideAuth(){const a=$('#auth');if(a)a.hidden=true}
 async function login(){
   const em=$('#au-email').value.trim(),pw=$('#au-pass').value,er=$('#au-err'),b=$('#au-btn');
   if(!em||!pw){er.textContent='Saisissez l’e-mail et le mot de passe.';return}
   b.disabled=true;er.textContent='';
+  if(!await ensureSb()){b.disabled=false;er.textContent='Connexion impossible. Vérifiez internet puis réessayez.';return}
   let r;try{r=await sb.auth.signInWithPassword({email:em,password:pw})}catch(e){r={error:{message:(e&&e.message)||'erreur réseau'}}}
   b.disabled=false;
   if(r.error||!r.data||!r.data.user){const m=(r.error&&r.error.message)||'';
@@ -689,7 +729,7 @@ async function login(){
 let started=false;
 async function start(u){
   if(started)return;started=true;
-  try{const st=await sb.rpc('my_status');if(st&&st.data&&st.data.banned){await banLock();return}}catch(e){}
+  try{const st=await sb.rpc('my_status');if(st&&st.data&&st.data.banned){await banLock();return}if(st&&st.data&&st.data.pending){await banLock('Compte en attente d’approbation par l’administrateur.');return}}catch(e){}
   S.uid=u.id;hideAuth();db=sbDb();
   try{const r=await sb.rpc('is_admin');S.role=r.data===true}catch(e){}
   if(S.role){loadAdminMsgs();loadUsers()}
@@ -697,14 +737,30 @@ async function start(u){
   if(S.tab==='profil')openChat(S.uid);
   refresh();
 }
+/* Nouvel essai si la librairie Supabase n'a pas été chargée (réseau faible) */
+const SB_LIBS=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2.110.1/dist/umd/supabase.js'];
+function loadLib(src){return new Promise(res=>{
+  const el=document.createElement('script');
+  const end=()=>{clearTimeout(t);res(!!window.supabase)};
+  const t=setTimeout(end,15000);
+  el.onload=end;el.onerror=()=>{el.remove();end()};el.src=src;document.head.appendChild(el);
+})}
+async function ensureSb(){
+  if(sb)return true;
+  for(const u of SB_LIBS){if(window.supabase)break;await loadLib(u)}
+  if(!window.supabase)return false;
+  if(!sb){
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+    sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&started)location.reload()});
+  }
+  return true;
+}
 async function boot(){
   paint();
   setTimeout(()=>{if(S.uid&&!S.loaded){S.slow=true;refresh()}},10000);
   const ok=/^https:\/\//.test(SB_URL)&&!/VOTRE/.test(SB_URL)&&!/VOTRE/.test(SB_KEY);
   if(!ok){showAuth('config');return}
-  if(!window.supabase){showAuth('Connexion impossible. Vérifiez internet puis relancez l’application.');return}
-  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&started)location.reload()});
+  if(!await ensureSb()){showAuth('Connexion impossible. Vérifiez internet puis touchez « Se connecter ».');return}
   let ses=null;try{const g=await sb.auth.getSession();ses=g.data&&g.data.session}catch(e){}
   if(!ses){showAuth();return}
   await start(ses.user);
@@ -1082,13 +1138,16 @@ async function act(a,t){
      try{await db.collection('sales').doc(S.sheet.id).delete();const st=s&&S.stock.find(x=>x.key===s.key);if(st)await db.collection('stock').doc(st.id).update({qty:st.qty+s.qty});closeSheet();toast('Vente annulée, stock rétabli')}catch(e){toast('Annulation impossible')}}break;
    case 'saveprofil':saveProfil();break;
    case 'alogin':{const u=$('#a-user').value.trim().toLowerCase(),p=$('#a-pass').value;
-     if(u==='dina'&&p==='2601'){if(S.role){S.admin=true;setTab('admin')}else $('#a-err').textContent='Ce compte n’a pas le rôle administrateur. Voir le fichier SQL.'}else $('#a-err').textContent='Pseudo ou mot de passe incorrect.';break}
+     if((u==='dina'&&p==='2601')||(u==='lalie'&&p==='8102')){if(S.role){S.admin=true;setTab('admin')}else $('#a-err').textContent='Ce compte n’a pas le rôle administrateur. Voir le fichier SQL.'}else $('#a-err').textContent='Pseudo ou mot de passe incorrect.';break}
    case 'alogout':S.admin=false;S.achat=null;S.asub='stats';setTab('profil');break;
    case 'chatwith':if(S.achat===id&&S.asub==='msg')closeAchat();else openAchat(id);break;
    case 'chatclose':closeAchat();break;
    case 'asub':setAsub(t.dataset.v);break;
    case 'uload':S.users=null;renderAdmUsers(true);break;
    case 'uban':banUser(t);break;
+   case 'uok':approveUser(id);break;
+   case 'upass':passSheet(id);break;
+   case 'pwsave':savePass(id);break;
    case 'upseudo':pseudoSheet(id);break;
    case 'psave':savePseudo(id);break;
   }
