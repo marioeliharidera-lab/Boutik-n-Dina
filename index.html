@@ -28,7 +28,12 @@
   --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);padding-bottom:104px}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+@supports (height:100dvh){html,body{height:100dvh}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);max-width:100vw}
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden}
+#scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#net{flex:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:10}
 .wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -36,10 +41,10 @@ h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
 h2{font-size:24px;font-weight:800;margin:18px 0 12px}
 h3{font-size:17px;font-weight:700;margin:22px 0 8px}
 
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hdr);color:var(--onhdr)}
+.top{position:relative;flex:none;z-index:9;background:var(--hdr);color:var(--onhdr)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
 .brand small{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;opacity:.95}
-.brand b{font-family:var(--display);font-size:25px;font-weight:800;line-height:1}
+.brand b{font-family:var(--display);font-size:21px;white-space:nowrap;font-weight:800;line-height:1}
 .me{display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;cursor:pointer;padding:2px;max-width:48%;min-width:0}
 .me span.n{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--surface);color:var(--accent);display:inline-grid;place-items:center;font-family:var(--display);font-weight:800;font-size:16px;flex:none;border:2px solid rgba(255,255,255,.7)}
@@ -102,7 +107,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .rowi .t{font-weight:700;overflow-wrap:anywhere}
 .rowi .r{text-align:right}
 .rowi .big{font-family:var(--display);font-size:20px;font-weight:800;line-height:1}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;overflow-x:hidden;padding-bottom:6px;margin-bottom:6px}
 .chips button{flex:none;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13px;cursor:pointer}
 .chips button.on{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
 .sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-weight:600}
@@ -114,9 +119,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .tbl td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
 .tblw{overflow-x:auto}
 
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar{position:relative;flex:none;z-index:9;background:var(--surface);border-top:1px solid var(--line)}
 .tabbar .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
-.tabbar button{background:none;border:0;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;min-width:0}
+.tabbar button{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:none;border:0;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--muted);cursor:pointer;min-width:0}
 .tabbar button.on{color:var(--accent)}
 .tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button.on svg{stroke-width:2.3}
@@ -185,6 +190,42 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 #sheet .panel{box-shadow:0 -4px 24px var(--glow)}
 #toast{box-shadow:0 0 16px var(--glow)}
 #auth{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 0 24px}
+
+.hbtns{display:flex;align-items:center;gap:8px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 9px;border-radius:18px;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:var(--onhdr);font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.pill svg{width:18px;height:18px;flex:none}
+.flag{width:36px;height:36px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.85);background:#fff;cursor:pointer;display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:0 0 10px var(--glow)}
+.flag svg{width:100%;height:100%;display:block}
+.top .wrap{flex-wrap:nowrap}.brand{min-width:0}
+.foot{padding-top:14px;padding-bottom:22px;text-align:center;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.ctl{display:grid;gap:10px}
+.ctw{display:flex;gap:8px;align-items:stretch}
+.ctr{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);text-decoration:none}
+.ci{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.ci svg{width:22px;height:22px}
+.ci.fb{background:#1877F2}.ci.ph{background:var(--accent)}.ci.wa{background:#25D366}
+.ctt{min-width:0;display:flex;flex-direction:column}
+.ctt b{font-weight:800}.ctt small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.ctw .ic{width:44px;height:auto;min-height:44px}
+.authbar{display:flex;justify-content:flex-end;padding:0 0 8px}
+@media (max-width:340px){.pill span{display:none}.pill{padding:0 9px}}
+
+.bdg{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF1744;color:#fff;font:800 11px/18px var(--body);font-style:normal;text-align:center;box-shadow:0 0 8px #FF1744;pointer-events:none}
+.bdg.inl{position:static;display:inline-block;margin-left:6px;vertical-align:middle}
+.bdg[hidden]{display:none}
+.tabbar button{position:relative}
+.subtabs{display:flex;gap:6px;margin:0 0 12px}
+.sub{flex:1 1 0;min-width:0;min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 4px}
+.sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sub.on{border-color:var(--neon);color:var(--accent);box-shadow:0 0 10px var(--glow)}
+.mhead{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}
+.mname{flex:1;min-width:0;text-align:left;font-weight:800;font-size:16px;border:1.5px solid var(--neon);border-radius:12px;background:var(--surface);cursor:pointer;padding:0 14px;min-height:44px;overflow-wrap:anywhere;box-shadow:0 0 10px var(--glow)}
+.mhead .ic{width:44px;height:auto;min-height:44px;font-size:18px}
+.mrow .r{justify-self:end}
+.ucard .utop{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.uem{overflow-wrap:anywhere;min-width:0}
+.uact{display:flex;gap:8px;margin-top:10px}.uact .btn{margin:0;flex:1;min-height:42px;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.bdg{animation:bpulse 1.6s ease-in-out infinite}@keyframes bpulse{50%{transform:scale(1.15)}}}
 </style>
 </head><body>
 <div id="app"></div>
@@ -210,6 +251,161 @@ const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MAB=['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'];
 const DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+/* ---------- Langue FR / MG ---------- */
+const FR_L={M:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+  A:['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'],
+  D:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],W:['L','M','M','J','V','S','D']};
+const MG_L={M:['Janoary','Febroary','Martsa','Aprily','Mey','Jona','Jolay','Aogositra','Septambra','Oktobra','Novambra','Desambra'],
+  A:['Jan','Feb','Mar','Apr','Mey','Jon','Jol','Aog','Sep','Okt','Nov','Des'],
+  D:['Alahady','Alatsinainy','Talata','Alarobia','Alakamisy','Zoma','Sabotsy'],W:['Ats','Tal','Alr','Alk','Zom','Sab','Alh']};
+let LANG='fr';try{if(localStorage.getItem('bd_lang')==='mg')LANG='mg'}catch(e){}
+let WK=FR_L.W;
+function applyLang(){const L=LANG==='mg'?MG_L:FR_L;MONTHS.splice(0,12,...L.M);MAB.splice(0,12,...L.A);DAYS.splice(0,7,...L.D);WK=L.W;document.documentElement.lang=LANG==='mg'?'mg':'fr'}
+const DICT={
+'Accueil':'Trano','Vendre':'Varotra','Stock':'Tahiry','Dépenses':'Fandaniana','Compte':'Kaonty','Profil':'Ahy','Mon profil':'Ny mombamomba ahy',
+'Ventes':'Varotra','Vente':'Varotra','Nouvelle vente':'Varotra vaovao','Enregistrer la vente':'Tehirizo ny varotra','Enregistrer':'Tehirizo',
+'Annuler':'Foano','Fermer':'Akatona','Envoyer':'Alefa','Envoyer un message':'Alefa hafatra','Aujourd\'hui':'Anio','aujourd\'hui':'anio',
+'Connexion':'Fidirana','Se connecter':'Hiditra','Se déconnecter':'Hivoaka','E-mail':'Mailaka','Mot de passe':'Tenimiafina','Pseudo':'Solonanarana',
+'Nom':'Anarana','Prénom':'Fanampin\'anarana','Fonction':'Andraikitra','Numéro de téléphone':'Laharana finday','Point de vente':'Toerana fivarotana',
+'Enregistrer mon profil':'Tehirizo ny mombamomba ahy','Changer la photo':'Ovay ny sary','Message privé':'Hafatra manokana',
+'Quitter l\'espace administrateur':'Hiala amin\'ny tontolon\'ny mpitantana','Espace administrateur':'Tontolon\'ny mpitantana','Espace Dina':'Tontolon\'i Dina','Dina':'Dina',
+'Ce mois':'Ity volana ity','En cours':'Mbola mandeha','Clôturé':'Vita','Fin de mois':'Faran\'ny volana',
+'Ventes du jour':'Varotra androany','Dépenses du jour':'Fandaniana androany','Bénéfice net':'Tombony madio','Bénéfice':'Tombony','Bénéfice du mois':'Tombon\'ny volana',
+'Marge brute':'Tombony vonjimaika','Total du jour':'Totalin\'ny andro','Total des ventes':'Totalin\'ny varotra','Total de la vente':'Totalin\'ny varotra',
+'Total vente journalier':'Totalin\'ny varotra isan\'andro','Total bénéfices journalier':'Totalin\'ny tombony isan\'andro',
+'Total vente mensuel':'Totalin\'ny varotra isam-bolana','Total bénéfice mensuel':'Totalin\'ny tombony isam-bolana',
+'Ventes du mois':'Varotra amin\'ny volana','Dépenses du mois':'Fandaniana amin\'ny volana','Articles vendus':'Entana lafo',
+'Aucune vente enregistrée aujourd\'hui. La première apparaîtra ici.':'Mbola tsy misy varotra voasoratra androany. Eto no hiseho ny voalohany.',
+'Aucune vente ce jour-là.':'Tsy nisy varotra tamin\'io andro io.','Aucune dépense enregistrée aujourd\'hui.':'Mbola tsy misy fandaniana voasoratra androany.',
+'Aucune activité ce jour-là.':'Tsy nisy hetsika tamin\'io andro io.','Aller à une date':'Mankanesa amin\'ny daty','Kalandrie':'Kalandrie','Calendrier':'Kalandrie',
+'Mois précédent':'Volana teo aloha','Mois suivant':'Volana manaraka','Détail des ventes':'Antsipiriany ny varotra','Détail':'Antsipiriany','Journée':'Andro',
+'Textile':'Lamba','Bijouterie':'Firavaka','Électronique':'Elektronika','Pantalon':'Pataloha','Short':'Short','Autres':'Hafa','Autre':'Hafa',
+'Haut':'Ambony','Bas':'Ambany','Homme':'Lehilahy','Femme':'Vehivavy','Body':'Body','Croptop':'Croptop','Pull':'Pull','Chemise':'Chemise','Col roulé':'Col roulé',
+'Palazzo':'Palazzo','Legging':'Legging','Panti':'Panti','Wedleg':'Wedleg','Tee shirt':'Tee shirt','Sous-vêtements':'Akanjo anaty','Article':'Entana',
+'Lunettes de soleil':'Solomaso','Chaussures':'Kiraro','Sandales':'Sandaly','Kappa':'Kappa','Kiraro':'Kiraro','Sacs':'Kitapo','Poketra':'Poketra','Bandoulière':'Bandoulière',
+'Sac à main':'Kitapo atelina','Pochette':'Pochette','Cartable':'Kitapo-pianarana','Kavina':'Kavina','Peratra':'Peratra','Collier':'Rojo','Marque':'Marika',
+'Karazany (modèle)':'Karazany (modely)','Son':'Feo','Image':'Sary','Écouteur':'Écouteur','Speaker':'Speaker','Casque':'Fonon-tsofina','Écran':'Écran','Projecteur':'Projecteur',
+'Rayon':'Sokajy','Tous':'Rehetra','Produit':'Entana','Nom de l\'article':'Anaran\'ny entana','Précisez (facultatif)':'Faritano (tsy voatery)','Décrivez l\'article':'Faritano ny entana',
+'Prix':'Vidiny','Prix d\'achat':'Vidiny nividianana','Prix d\'achat (Fournisseur)':'Vidiny nividianana (Mpamatsy)','Prix de vente (Boutik\'n Dina)':'Vidiny amidy (Boutik\'n Dina)',
+'Prix de vente unitaire (Ar)':'Vidiny amidy isaky ny iray (Ar)','Prix d\'achat (Ar)':'Vidiny nividianana (Ar)','Prix d\'achat unitaire (Ar)':'Vidiny nividianana isaky ny iray (Ar)',
+'Prix unitaire (Ar)':'Vidiny isaky ny iray (Ar)','Coût d\'achat':'Vidiny nividianana','Quantité':'Isa','Qté':'Isa','Quantité reçue':'Isa voaray','Quantité en stock':'Isa ao amin\'ny tahiry',
+'Nouvel arrivage':'Entana vaovao tonga','Ajouter au stock':'Ampidirina ao amin\'ny tahiry','Enregistrer le prix':'Tehirizo ny vidiny',
+'Hors stock':'Tsy ao amin\'ny tahiry','Rupture':'Lany','Bientôt épuisé':'Efa ho lany','Disponible':'Misy','Alertes':'Fampitandremana','Stock à surveiller':'Tahiry arahana',
+'Aucun produit en rupture ou presque.':'Tsy misy entana lany na ho lany.','Aucun produit dans ce filtre.':'Tsy misy entana amin\'ity sivana ity.',
+'Le stock est vide. Ajoutez votre premier arrivage ci-dessus.':'Foana ny tahiry. Ampio ny entana voalohany ambony.','Supprimer le produit':'Fafao ny entana',
+'Confirmer la suppression':'Hamafiso ny famafana','Confirmer l\'annulation':'Hamafiso ny fanafoanana','Annuler cette vente':'Foano ity varotra ity','Corriger une vente':'Hanitsy varotra',
+'Libellé':'Famaritana','Montant (Ar)':'Vola (Ar)','Ajouter la dépense':'Ampidirina ny fandaniana','Journalière du vendeur':'Isan\'andro an\'ny mpivarotra','Journalier du vendeur':'Isan\'andro an\'ny mpivarotra',
+'Autre dépense':'Fandaniana hafa','Autres dépenses':'Fandaniana hafa','Dépenses du vendeur':'Fandaniana an\'ny mpivarotra','Taxe communale':'Hetra kaominaly','Loyer':'Hofan-trano','Transport':'Fitaterana','Repas':'Sakafo','Électricité':'Herinaratra',
+'Supprimer la dépense':'Fafao ny fandaniana','Dépenses (Ar)':'Fandaniana (Ar)','Ventes (Ar)':'Varotra (Ar)','Vendeur':'Mpivarotra','Vendeurs':'Mpivarotra','Sans nom':'Tsy misy anarana',
+'Bénéfice par produit':'Tombony isaky ny entana','Bénéfice net après dépenses':'Tombony madio aorian\'ny fandaniana','Chiffres par produit':'Isa isaky ny entana','Total':'Total',
+'Ventes mensuelles':'Varotra isam-bolana','Ventes par catégorie':'Varotra isaky ny sokajy','Bénéfice net du jour (Ar)':'Tombony madio androany (Ar)','coût ?':'vidiny ?','inconnu':'tsy fantatra',
+'Données':'Angona','Chargement des données…':'Mampiditra angona…','Données inaccessibles pour le moment. Vérifiez la connexion.':'Tsy azo ny angona amin\'izao. Jereo ny aterineto.',
+'Mode hors ligne : les données restent sur cet appareil.':'Tsy misy aterineto: mijanona ato amin\'ity finday ity ny angona.',
+'Les chiffres affichés sont des exemples.':'Ohatra ihany ireo isa aseho.','Supprimer les exemples':'Fafao ny ohatra','Aucune donnée d\'exemple':'Tsy misy angona ohatra',
+'Profil incomplet':'Tsy feno ny mombamomba','Aucun vendeur n\'a encore rempli son profil.':'Mbola tsy nameno ny mombamombany ny mpivarotra.',
+'Créez les comptes des vendeurs dans Supabase (Authentication, Users).':'Mamorona kaonty ho an\'ny mpivarotra ao amin\'ny Supabase (Authentication, Users).',
+'Aucun message. Écrivez le premier.':'Tsy misy hafatra. Soraty ny voalohany.','Message non envoyé':'Tsy lasa ny hafatra',
+'Une vente enregistrée est verrouillée. Seul l\'administrateur peut la corriger.':'Mihidy ny varotra voatahiry. Ny mpitantana ihany no afaka manitsy azy.',
+'Vente enregistrée':'Voatahiry ny varotra','Vente enregistrée : seul l\'administrateur peut la modifier':'Voatahiry ny varotra: ny mpitantana ihany no afaka manova azy',
+'Vente annulée, stock rétabli':'Foana ny varotra, naverina ny tahiry','Arrivage ajouté au stock':'Nampidirina ao amin\'ny tahiry ny entana','Stock mis à jour':'Voavao ny tahiry',
+'Dépense ajoutée':'Nampidirina ny fandaniana','Dépense supprimée':'Voafafa ny fandaniana','Produit supprimé':'Voafafa ny entana','Prix modifié':'Voaova ny vidiny',
+'Profil enregistré':'Voatahiry ny mombamomba','Exemples supprimés':'Voafafa ny ohatra','Photo illisible':'Tsy voavaky ny sary',
+'Ajout impossible. Réessayez.':'Tsy tafiditra. Andramo indray.','Annulation impossible':'Tsy azo foanana','Enregistrement impossible':'Tsy voatahiry','Enregistrement impossible. Réessayez.':'Tsy voatahiry. Andramo indray.',
+'Mise à jour impossible':'Tsy azo havaozina','Modification impossible':'Tsy azoovaina','Suppression impossible':'Tsy azo fafana',
+'Indiquez la quantité reçue':'Ampidiro ny isa voaray','Indiquez le prix d\'achat':'Ampidiro ny vidiny nividianana','Saisissez la marque ou le nom de l\'article':'Ampidiro ny marika na ny anaran\'ny entana',
+'Saisissez la marque ou le nom de l\'article.':'Ampidiro ny marika na ny anaran\'ny entana.','Saisissez un libellé':'Ampidiro ny famaritana','Saisissez un montant':'Ampidiro ny vola',
+'Produit absent du stock : le bénéfice ne sera pas calculé.':'Tsy ao amin\'ny tahiry ny entana: tsy ho kajy ny tombony.',
+'Saisissez l\'e-mail et le mot de passe.':'Ampidiro ny mailaka sy ny tenimiafina.','E-mail ou mot de passe incorrect.':'Diso ny mailaka na ny tenimiafina.',
+'Pseudo ou mot de passe incorrect.':'Diso ny solonanarana na ny tenimiafina.','Compte non confirmé. Dans Supabase (Authentication, Users), confirmez ce compte.':'Tsy mbola voamarina ny kaonty. Amin\'ny Supabase (Authentication, Users), hamarino ity kaonty ity.',
+'Connexion impossible. Vérifiez internet.':'Tsy afaka niditra. Jereo ny aterineto.','Connexion impossible. Vérifiez internet puis relancez l\'application.':'Tsy afaka niditra. Jereo ny aterineto dia avereno sokafana ny application.',
+'Ce compte n\'a pas le rôle administrateur. Voir le fichier SQL.':'Tsy mpitantana ity kaonty ity. Jereo ny rakitra SQL.',
+'Configuration à faire':'Fanamboarana ilaina','Ouvrez le fichier index.html et remplacez SB_URL et SB_KEY par l\'adresse et la clé publique de votre projet Supabase.':'Sokafy ny rakitra index.html ary solòy ny SB_URL sy SB_KEY amin\'ny adiresy sy ny fanalahidy ampahibemaso an\'ny tetikasanao Supabase.',
+'Me contacter':'Mifandraisa amiko','Contact':'Fifandraisana','Téléphone':'Telefaona','Copier':'Adikao','Copié':'Voadika','Langue':'Fiteny',
+'Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.':'Izaho no mpamorona ity application ity. Afaka manamboatra logo, tranonkala ho an\'ny varotra, na application fanaraha-maso ho anao aho.',
+'Je peux vous créer :':'Afaka manamboatra ho anao aho:','Un logo':'Logo','Un site pour les ventes':'Tranonkala ho an\'ny varotra','Des applications de suivi':'Application fanaraha-maso',
+'Année précédente':'Taona teo aloha','Année suivante':'Taona manaraka','Message':'Hafatra','Moins':'Ahena','Moins 500':'Ahena 500','Plus':'Ampitomboina','Plus 500':'Ampitomboina 500','Vendeuse, caissier…':'Mpivarotra, mpitam-bola…','Écrire à l\'administrateur':'Soraty ho an\'ny mpitantana','Votre message':'Ny hafatrao','Pseudo :':'Solonanarana :','Chiffres':'Isa','Comptes':'Kaonty','Actualiser':'Havaozina','Bannir':'Sakano','Rétablir':'Averina','Banni':'Voasakana','Actif':'Mavitrika','Admin':'Mpitantana','Libre':'Malalaka','Jamais connecté':'Mbola tsy niditra','Aucun compte.':'Tsy misy kaonty.','Compte banni':'Voasakana ny kaonty','Compte rétabli':'Naverina ny kaonty','Confirmer le bannissement':'Hamafiso ny fisakanana','Action impossible':'Tsy azo atao','Fermer le message':'Akatona ny hafatra','Économiseur de données':'Mpitahiry angona','Activé en permanence':'Mandeha mandrakariva','Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l\'application est en arrière-plan.':'Mamaky indray mandeha rehefa manomboka, avy eo ny vaovao ihany. Tsy mivaingana rehefa any aoriana ny application.','Chargement des données…':'Mampiditra angona…','Votre accès est suspendu. Contactez l\'administrateur.':'Voasakana ny fidiranao. Mifandraisa amin\'ny mpitantana.','Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).':'Tsy hita ny lisitra. Alefaso ny rakitra supabase-update.sql ao amin\'ny Supabase (SQL Editor).','Enregistrement impossible':'Tsy voatahiry','Appeler':'Antso','Écrire sur WhatsApp':'Soraty amin\'ny WhatsApp','Ouvrir Facebook':'Sokafy ny Facebook','Section':'Fizarana','Sections':'Fizarana'
+};
+const DK={};Object.keys(DICT).forEach(k=>{DK[k.replace(/’/g,"'")]=DICT[k]});
+const RULES=[
+ [/^Pseudo : (.+)$/,(m,a)=>'Solonanarana : '+a],
+ [/^Dernière connexion : (.+)$/,(m,a)=>'Fidirana farany : '+a],
+ [/^Mouvements du (.+)$/,(m,a)=>'Hetsika amin\'ny '+a],
+ [/^Reste (\d+)$/,(m,a)=>'Sisa '+a],
+ [/^(\d+) en stock$/,(m,a)=>a+' ao amin\'ny tahiry'],
+ [/^Ventes mensuelles (\d+)$/,(m,a)=>'Varotra isam-bolana '+a],
+ [/^Message à (.+)$/,(m,a)=>'Hafatra ho an\'i '+a],
+ [/^Supprimer les données d'exemple \((\d+)\)$/,(m,a)=>'Fafao ny angona ohatra ('+a+')'],
+ [/^Stock insuffisant : il reste (\d+)$/,(m,a)=>'Tsy ampy ny tahiry: sisa '+a],
+ [/^Bénéfice net du (.+) \(Ar\)$/,(m,a)=>'Tombony madio tamin\'ny '+a+' (Ar)'],
+ [/^Bénéfice net (.+)$/,(m,a)=>'Tombony madio '+a],
+ [/^(\d+) (?:articles?|ventes?)$/,(m,a)=>a+' entana'],
+ [/^(\d+) (?:articles?|ventes?) sans prix d'achat : le bénéfice est surévalué\.$/,(m,a)=>a+' entana tsy misy vidiny nividianana: lehibe loatra ny tombony.'],
+ [/^prix d'achat (.+)$/i,(m,a)=>'vidiny nividianana '+a],
+ [/^achat (.+)$/,(m,a)=>'fividianana '+a],
+ [/^Vendeur (.+)$/,(m,a)=>'Mpivarotra '+a],
+ [/^Autres (.+)$/,(m,a)=>'Hafa '+a],
+ [/^Détail : (.+)$/,(m,a)=>'Antsipiriany : '+a],
+ [/^Fermer (.+)$/,(m,a)=>'Akatona '+a]
+];
+function trCore(c){
+ const k=c.replace(/’/g,"'");
+ if(Object.prototype.hasOwnProperty.call(DK,k))return DK[k];
+ for(const r of RULES){const x=k.match(r[0]);if(x)return r[1](...x)}
+ if(k.indexOf(' · ')>0){const p=k.split(' · '),o=p.map(trCore);if(o.join('')!==p.join(''))return o.join(' · ')}
+ if(k.indexOf(' › ')>0){const p=k.split(' › '),o=p.map(trCore);if(o.join('')!==p.join(''))return o.join(' › ')}
+ return c;
+}
+function tr(s){
+ if(LANG!=='mg'||!s)return s;
+ const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])return s;
+ const o=trCore(m[2]);return o===m[2]?s:m[1]+o+m[3];
+}
+const TRN=new WeakMap();
+function trText(n){
+ if(LANG!=='mg')return;
+ const v=n.nodeValue,rec=TRN.get(n);if(rec&&rec.out===v)return;
+ const p=n.parentNode;if(p&&p.closest&&p.closest('.msg,[data-nt],script,style,textarea'))return;
+ const out=tr(v);TRN.set(n,{src:v,out});if(out!==v)n.nodeValue=out;
+}
+const TR_ATTR=['placeholder','aria-label','title','alt'];
+function trTree(root){
+ if(LANG!=='mg'||!root)return;
+ if(root.nodeType===3){trText(root);return}
+ if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.tagName))return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))trText(n);
+ const els=[root,...root.querySelectorAll('[placeholder],[aria-label],[title]')];
+ els.forEach(e=>{if(!e.getAttribute)return;TR_ATTR.forEach(a=>{const v=e.getAttribute(a);if(v){const o=tr(v);if(o!==v)e.setAttribute(a,o)}})});
+}
+new MutationObserver(ms=>{if(LANG!=='mg')return;ms.forEach(m=>{if(m.type==='characterData')trText(m.target);else m.addedNodes.forEach(trTree)})})
+ .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+applyLang();
+const FLAG={
+ fr:'<svg viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="cf"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#cf)"><rect width="12" height="36" fill="#0055A4"/><rect x="12" width="12" height="36" fill="#fff"/><rect x="24" width="12" height="36" fill="#EF4135"/></g><circle cx="18" cy="18" r="17.5" fill="none" stroke="rgba(0,0,0,.18)"/></svg>',
+ mg:'<svg viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="cm"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#cm)"><rect width="36" height="36" fill="#fff"/><rect x="12" width="24" height="18" fill="#FC3D32"/><rect x="12" y="18" width="24" height="18" fill="#007E3A"/></g><circle cx="18" cy="18" r="17.5" fill="none" stroke="rgba(0,0,0,.18)"/></svg>'};
+const flagBtn=()=>'<button type="button" class="flag" data-act="lang" aria-label="'+(LANG==='mg'?'Fiteny: Malagasy. Tsindrio hanovana ho Frantsay':'Langue : Français. Toucher pour passer en Malagasy')+'">'+FLAG[LANG]+'</button>';
+function setLang(l){
+ LANG=l;try{localStorage.setItem('bd_lang',l)}catch(e){}
+ applyLang();closeSheet();
+ const a=$('#auth');
+ if(a&&!a.hidden){const e=($('#au-email')||{}).value||'',p=($('#au-pass')||{}).value||'';showAuth(S.authMsg);if($('#au-email'))$('#au-email').value=e;if($('#au-pass'))$('#au-pass').value=p}
+ paint();
+}
+const ICON_FB='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></svg>';
+const ICON_TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+const ICON_WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.700-1 1.500-.9 2.400.2 1.100.8 2.100 1.500 3 1.300 1.600 2.900 2.700 4.900 3.300.8.200 1.500.2 2.100.1.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200l-.5-.3z"/></svg>';
+const ICON_MSG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg>';
+const ICON_COPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const CT={fb:'https://web.facebook.com/mario.spiritus.sanctus/',tel:'+261343273992',wa:'https://wa.me/261343273992'};
+function openContact(){
+ openSheet('<h3 style="margin-top:0">Me contacter</h3><p class="muted" style="margin:0 0 14px">Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.</p><div class="ctl">'+
+  '<div class="ctw"><a class="ctr" href="'+CT.fb+'" target="_blank" rel="noopener"><span class="ci fb">'+ICON_FB+'</span><span class="ctt"><b>Facebook</b><small data-nt>Mario Spiritus Sanctus</small></span></a></div>'+
+  '<div class="ctw"><a class="ctr" href="tel:'+CT.tel+'"><span class="ci ph">'+ICON_TEL+'</span><span class="ctt"><b>Téléphone</b><small data-nt>'+CT.tel+'</small></span></a><button type="button" class="ic" data-act="copy" data-v="'+CT.tel+'" aria-label="Copier">'+ICON_COPY+'</button></div>'+
+  '<div class="ctw"><a class="ctr" href="'+CT.wa+'" target="_blank" rel="noopener"><span class="ci wa">'+ICON_WA+'</span><span class="ctt"><b>WhatsApp</b><small data-nt>'+CT.tel+'</small></span></a><button type="button" class="ic" data-act="copy" data-v="'+CT.tel+'" aria-label="Copier">'+ICON_COPY+'</button></div></div>'+
+  '<button class="btn ghost" data-act="close" style="margin-top:14px">Fermer</button>');
+}
+async function copyTxt(v){let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
+ toast(ok?'Copié':v)}
+
 let TODAY=dayKey(new Date());
 const parts=k=>{const [y,m,d]=k.split('-').map(Number);return {y,m:m-1,d,dt:new Date(y,m-1,d)}};
 const longDate=k=>{const p=parts(k);return DAYS[p.dt.getDay()]+' '+p.d+' '+MONTHS[p.m]+' '+p.y};
@@ -255,7 +451,7 @@ function pickerHTML(id){
   h+='</div><div class="field"><label for="'+id+'-group">Rayon</label><select id="'+id+'-group" data-pk="'+id+'" data-f="group">'+
     c.groups.map(x=>'<option value="'+x.id+'"'+(x.id===st.group?' selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div>';
   if(g.subs&&g.subs.length)h+='<div class="field"><label for="'+id+'-sub">Produit</label><select id="'+id+'-sub" data-pk="'+id+'" data-f="sub">'+
-    g.subs.map(x=>'<option'+(x===st.sub?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div>';
+    g.subs.map(x=>'<option value="'+esc(x)+'"'+(x===st.sub?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div>';
   if(g.brand)h+='<div class="row2"><div class="field"><label for="'+id+'-marque">Marque</label><input id="'+id+'-marque" data-pk="'+id+'" data-f="marque" list="marques" value="'+esc(st.marque)+'" placeholder="Michelle" autocomplete="off"></div>'+
     '<div class="field"><label for="'+id+'-kara">Karazany (modèle)</label><input id="'+id+'-kara" data-pk="'+id+'" data-f="kara" value="'+esc(st.kara)+'" placeholder="ex. perles dorées" autocomplete="off"></div></div><datalist id="marques"><option value="Michelle"></datalist>';
   else if(g.text)h+='<div class="field"><label for="'+id+'-text">Nom de l’article</label><input id="'+id+'-text" data-pk="'+id+'" data-f="text" value="'+esc(st.text)+'" placeholder="Décrivez l’article" autocomplete="off"></div>';
@@ -302,35 +498,182 @@ function openChat(vid){
     S.msgs=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>a.ts-b.ts).slice(-100);renderMsgs()},
     e=>{S.msgs=[];renderMsgs()});
 }
+/* ---------- Pastilles, messages privés, comptes ---------- */
+Object.assign(S,{asub:'stats',achat:null,users:null,usersErr:'',amsgs:new Map()});
+const PSEUDO_CODE={'dinaniriantsoar@gmail.com':'Dina'};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const readMap=()=>{try{return JSON.parse(lsGet('bd_read')||'null')}catch(e){return null}};
+function setRead(vid,ts){const m=readMap()||{};if((m[vid]||0)<ts){m[vid]=ts;lsSet('bd_read',JSON.stringify(m))}}
+function unreadOf(vid){const m=readMap()||{},r=m[vid]||0;let n=0;S.amsgs.forEach(x=>{if(x.vid===vid&&x.ts>r)n++});return n}
+function unreadTotal(){if(!S.role)return 0;const m=readMap()||{};let n=0;S.amsgs.forEach(x=>{if(x.ts>(m[x.vid]||0))n++});return n}
+function markRead(vid){let mx=0;S.amsgs.forEach(x=>{if(x.vid===vid&&x.ts>mx)mx=x.ts});if(S.chatId===vid)S.msgs.forEach(m=>{if(m.from==='vendor'&&m.ts>mx)mx=m.ts});if(mx)setRead(vid,mx);updBadges()}
+function noteMsg(coll,id,from,ts){
+  if(from!=='vendor')return;const vid=coll.split('/')[1];if(!vid)return;
+  S.amsgs.set(coll+'|'+id,{vid,ts:+ts||0});
+  if(S.tab==='admin'&&S.asub==='msg'&&S.achat===vid)markRead(vid);else{updBadges();if(S.tab==='admin'&&S.asub==='msg')renderAdmMsg()}
+}
+function onLiveRow(ev,r){if(!S.role||ev==='DELETE'||!/^chats\//.test(r.collection||''))return;const d=r.data||{};noteMsg(r.collection,r.id,d.from,d.ts)}
+async function loadAdminMsgs(){
+  if(!S.role||!sb)return;
+  try{const since=new Date(Date.now()-45*864e5).toISOString();
+    const r=await sb.from(TBL).select('collection,id,f:data->>from,t:data->>ts').like('collection','chats/%').eq('data->>from','vendor').gt('updated_at',since).limit(2000);
+    if(r.error)return;
+    const first=readMap()===null;
+    (r.data||[]).forEach(x=>{S.amsgs.set(x.collection+'|'+x.id,{vid:x.collection.split('/')[1],ts:+x.t||0})});
+    if(first){const m={};S.amsgs.forEach(x=>{if((m[x.vid]||0)<x.ts)m[x.vid]=x.ts});lsSet('bd_read',JSON.stringify(m))}
+    updBadges();if(S.tab==='admin'&&S.asub==='msg')renderAdmMsg()
+  }catch(e){}
+}
+function newSaleCount(){if(!S.role||!S.loaded)return 0;const seen=+lsGet('bd_saleseen');if(!seen)return 0;return S.sales.filter(s=>s.ts>seen&&s.vid!==S.uid).length}
+function markSalesSeen(){if(!S.role)return;let mx=0;S.sales.forEach(s=>{if(s.ts>mx)mx=s.ts});if(mx>(+lsGet('bd_saleseen')||0))lsSet('bd_saleseen',String(mx))}
+function setB(sel,n){const e=$(sel);if(!e)return;e.textContent=n>9?'9+':String(n);e.hidden=!n}
+function updBadges(){
+  if(S.role&&S.loaded){if(!lsGet('bd_saleseen')){let mx=Date.now();S.sales.forEach(s=>{if(s.ts>mx)mx=s.ts});lsSet('bd_saleseen',String(mx))}
+    if(S.tab==='compte')markSalesSeen()}
+  const m=unreadTotal();
+  setB('#bd-compte',newSaleCount());setB('#bd-profil',m);setB('#bd-adm',m);setB('#bd-msg',m);
+}
+const admSubs=()=>[['stats','Chiffres'],['msg','Message privé'],['users','Comptes']];
+function paintAdmSub(){
+  const el=$('#adm-sub');if(!el)return;
+  el.innerHTML=admSubs().map(x=>'<button type="button" class="sub'+(S.asub===x[0]?' on':'')+'" data-act="asub" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+(x[0]==='msg'?'<i class="bdg inl" id="bd-msg" hidden></i>':'')+'</button>').join('');
+  ['stats','msg','users'].forEach(k=>{const e=$('#adm-'+k);if(e)e.hidden=S.asub!==k});
+  updBadges();
+}
+function setAsub(k){
+  S.asub=k;paintAdmSub();
+  if(k==='msg'){if(S.users===null)loadUsers();renderAdmMsg(true)}
+  if(k==='users')renderAdmUsers(true);
+  const sc=$('#scroll');if(sc)sc.scrollTop=0;
+}
+function people(){
+  const m=new Map();
+  (S.users||[]).filter(u=>!u.is_admin).forEach(u=>m.set(u.user_id,{id:u.user_id,name:PSEUDO_CODE[(u.email||'').toLowerCase()]||u.pseudo||'',email:u.email||'',banned:!!u.banned}));
+  S.vendors.forEach(v=>{if(v.id===S.uid)return;const nm=[v.prenom,v.nom].filter(Boolean).join(' ');const o=m.get(v.id)||{id:v.id,name:'',email:''};if(nm)o.name=nm;m.set(v.id,o)});
+  S.amsgs.forEach(x=>{if(!m.has(x.vid)&&x.vid!==S.uid)m.set(x.vid,{id:x.vid,name:'',email:''})});
+  return [...m.values()].map(o=>{o.name=o.name||(o.email?o.email.split('@')[0]:'Sans nom');o.n=unreadOf(o.id);return o}).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));
+}
+function renderAdmMsg(force){
+  const el=$('#adm-msg');if(!el||S.asub!=='msg')return;
+  const ps=people(),sig=S.achat?'c'+S.achat:'l'+ps.map(p=>p.id+':'+p.n+p.name).join(',');
+  if(!force&&el.dataset.sig===sig)return;el.dataset.sig=sig;
+  if(S.achat){
+    const p=ps.find(x=>x.id===S.achat)||{id:S.achat,name:'Sans nom'};
+    el.innerHTML='<div class="mhead"><button type="button" class="mname" data-act="chatwith" data-id="'+esc(p.id)+'" data-nt="1"><span data-nt>'+esc(p.name)+'</span></button><button type="button" class="ic" data-act="chatclose" aria-label="Fermer le message">✕</button></div>'+
+     '<div class="card"><div class="msgs" id="chat-list-a"></div><form class="chat-form" data-send="a"><input id="chat-in-a" placeholder="Votre message" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>';
+    renderMsgs();
+  }else{
+    el.innerHTML=ps.length?'<div class="rows">'+ps.map(p=>'<button type="button" class="rowi mrow" data-act="chatwith" data-id="'+esc(p.id)+'"><span class="t" data-nt>'+esc(p.name)+'</span><span class="r">'+(p.n?'<i class="bdg inl">'+(p.n>9?'9+':p.n)+'</i>':'')+'</span>'+(p.email?'<span class="muted small" data-nt>'+esc(p.email)+'</span>':'')+(p.banned?'<span class="badge bad">Banni</span>':'')+'</button>').join('')+'</div>':
+     '<div class="empty">Aucun vendeur n’a encore rempli son profil.</div>';
+  }
+}
+function openAchat(id){
+  S.achat=id;S.asub='msg';openChat(id);paintAdmSub();renderAdmMsg(true);markRead(id);const sc=$('#scroll');if(sc)sc.scrollTop=0;
+}
+function closeAchat(){
+  S.achat=null;if(chatUnsub){chatUnsub();chatUnsub=null}S.chatId=null;S.msgs=[];renderAdmMsg(true);updBadges();
+}
+async function loadUsers(force){
+  if(!sb)return;
+  try{const r=await sb.rpc('admin_list_users');
+    if(r.error){S.usersErr=r.error.message||'erreur';S.users=[]}else{S.usersErr='';S.users=r.data||[]}}
+  catch(e){S.usersErr='erreur réseau';S.users=[]}
+  if(S.tab==='admin'){if(S.asub==='users')renderAdmUsers(true);if(S.asub==='msg')renderAdmMsg(true)}
+}
+const dFR=s=>{if(!s)return '';const d=new Date(s);return isNaN(d)?'':pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()};
+function renderAdmUsers(force){
+  const el=$('#adm-users');if(!el||S.asub!=='users')return;
+  if(S.users===null){el.innerHTML='<div class="empty">Chargement des données…</div>';loadUsers();return}
+  let h='<button type="button" class="btn ghost" data-act="uload" style="margin-bottom:10px">Actualiser</button>';
+  if(S.usersErr)h+='<div class="note">Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).<br><small data-nt>'+esc(S.usersErr)+'</small></div>';
+  h+=S.users.map(u=>{
+    const em=(u.email||'').toLowerCase(),ps=PSEUDO_CODE[em]||u.pseudo||'';
+    const st=u.is_admin?'<span class="badge ok">Admin</span>':u.banned?'<span class="badge bad">Banni</span>':'<span class="badge ok">Actif</span>';
+    const last=dFR(u.last_sign_in_at);
+    return '<div class="card ucard"><div class="utop"><b class="uem" data-nt>'+esc(u.email||'—')+'</b>'+st+'</div>'+
+     '<div class="small">Pseudo : <b>'+(ps?'<span data-nt>'+esc(ps)+'</span>':'Libre')+'</b></div>'+
+     '<div class="muted small">'+(last?'Dernière connexion : '+last:'Jamais connecté')+'</div>'+
+     '<div class="uact"><button type="button" class="btn ghost" data-act="upseudo" data-id="'+esc(u.user_id)+'">Pseudo</button>'+
+     (u.is_admin?'':'<button type="button" class="btn '+(u.banned?'ghost':'danger')+'" data-act="uban" data-id="'+esc(u.user_id)+'" data-ban="'+(u.banned?'0':'1')+'">'+(u.banned?'Rétablir':'Bannir')+'</button>')+'</div></div>'}).join('');
+  if(!S.users.length&&!S.usersErr)h+='<div class="empty">Aucun compte.</div>';
+  el.innerHTML=h;
+}
+async function banUser(t){
+  if(busy)return;const id=t.dataset.id,flag=t.dataset.ban==='1';
+  if(flag&&!confirmBtn(t,'Confirmer le bannissement'))return;
+  busy=true;
+  try{const r=await sb.rpc('admin_set_ban',{target:id,flag});if(r.error)throw r.error;toast(flag?'Compte banni':'Compte rétabli');await loadUsers(true)}
+  catch(e){toast('Action impossible')}finally{busy=false;S.confirm=false}
+}
+function pseudoSheet(id){
+  const u=(S.users||[]).find(x=>x.user_id===id);if(!u)return;
+  S.sheet={t:'pseudo',id};
+  openSheet('<h3 style="margin-top:0">Pseudo</h3><p class="muted small" data-nt style="margin:0 0 10px">'+esc(u.email||'')+'</p><div class="field"><input id="ps-in" maxlength="30" autocomplete="off" value="'+esc(PSEUDO_CODE[(u.email||'').toLowerCase()]||u.pseudo||'')+'"></div><button class="btn" data-act="psave" data-id="'+esc(id)+'">Enregistrer</button><button class="btn ghost" data-act="close">Fermer</button>');
+}
+async function savePseudo(id){
+  if(busy)return;busy=true;
+  try{const r=await sb.rpc('admin_set_pseudo',{target:id,p:($('#ps-in').value||'').trim()});if(r.error)throw r.error;closeSheet();toast('Profil enregistré');await loadUsers(true)}
+  catch(e){toast('Enregistrement impossible')}finally{busy=false}
+}
+async function checkStatus(){
+  if(!sb||!S.uid)return;
+  try{const r=await sb.rpc('my_status');
+    if(r&&r.data&&r.data.banned)await banLock()}catch(e){}
+}
+function resync(){loadAdminMsgs();checkStatus()}
+async function banLock(){started=false;try{await sb.auth.signOut()}catch(e){}showAuth('Votre accès est suspendu. Contactez l’administrateur.')}
 /* ---------- Supabase : connexion et données ---------- */
 const TBL='records';
 function sbDb(){
-  const subs={};const bump=c=>{(subs[c]||new Set()).forEach(f=>f())};
-  const fetchAll=async c=>{const r=await sb.from(TBL).select('id,data').eq('collection',c).limit(5000);if(r.error)throw r.error;return r.data||[]};
+  /* Économiseur de données : un seul chargement par collection, puis mises à jour reçues en direct (aucun rechargement complet après chaque action). */
+  const cache={},subs={},ready={},pend={};
+  const rowsOf=c=>cache[c]||(cache[c]=new Map());
+  const snap=c=>{const docs=[...rowsOf(c)].map(([id,data])=>({id,exists:true,data:()=>data}));return {docs,size:docs.length,empty:!docs.length}};
+  const emit=c=>{if(!ready[c])return;const q=snap(c);(subs[c]||new Set()).forEach(x=>{try{x.cb(q)}catch(e){}})};
+  const fail=(c,e)=>{(subs[c]||new Set()).forEach(x=>{if(x.err)try{x.err(e)}catch(_){}})};
+  const fetchAll=async c=>{
+    let q=sb.from(TBL).select('id,data').eq('collection',c);
+    q=/^chats\//.test(c)?q.order('updated_at',{ascending:false}).limit(100):q.limit(5000);
+    const r=await q;if(r.error)throw r.error;
+    const m=new Map();(r.data||[]).forEach(x=>m.set(x.id,x.data));cache[c]=m;ready[c]=true;emit(c)};
+  const reload=c=>{if(subs[c]&&subs[c].size)fetchAll(c).catch(e=>fail(c,e))};
+  let lastSync=Date.now();
+  const reloadAll=()=>{lastSync=Date.now();Object.keys(subs).forEach(reload);try{resync()}catch(e){}};
+  let nsub=0;
+  try{sb.channel('bd-live').on('postgres_changes',{event:'*',schema:'public',table:TBL},pl=>{
+    const r=pl.eventType==='DELETE'?pl.old:pl.new;if(!r||!r.collection)return;
+    try{onLiveRow(pl.eventType,r)}catch(e){}
+    const c=r.collection;if(!ready[c]||!subs[c]||!subs[c].size)return;
+    if(pl.eventType==='DELETE'){if(r.id===undefined){reload(c);return}rowsOf(c).delete(r.id)}else rowsOf(c).set(r.id,r.data);
+    emit(c)}).subscribe(st=>{if(st==='SUBSCRIBED'){if(nsub++)reloadAll()}})}catch(e){}
+  setInterval(()=>{if(!document.hidden)reloadAll()},180000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>60000)reloadAll()});
   return {collection(p){return {
     doc(id){id=id||('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));return {id,
-      set:async d=>{const r=await sb.from(TBL).upsert({collection:p,id,data:d});if(r.error)throw r.error;bump(p)},
-      update:async d=>{const g=await sb.from(TBL).select('data').eq('collection',p).eq('id',id).maybeSingle();if(g.error)throw g.error;if(!g.data)throw new Error('absent');
-        const r=await sb.from(TBL).update({data:Object.assign({},g.data.data,d),updated_at:new Date().toISOString()}).eq('collection',p).eq('id',id);if(r.error)throw r.error;bump(p)},
-      delete:async()=>{const r=await sb.from(TBL).delete().eq('collection',p).eq('id',id);if(r.error)throw r.error;bump(p)}}},
+      set:async d=>{const r=await sb.from(TBL).upsert({collection:p,id,data:d});if(r.error)throw r.error;if(ready[p]){rowsOf(p).set(id,d);emit(p)}},
+      update:async d=>{let cur=ready[p]?rowsOf(p).get(id):null;
+        if(!cur){const g=await sb.from(TBL).select('data').eq('collection',p).eq('id',id).maybeSingle();if(g.error)throw g.error;if(!g.data)throw new Error('absent');cur=g.data.data}
+        const nd=Object.assign({},cur,d);
+        const r=await sb.from(TBL).update({data:nd,updated_at:new Date().toISOString()}).eq('collection',p).eq('id',id).select('id');
+        if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('refusé');
+        if(ready[p]){rowsOf(p).set(id,nd);emit(p)}},
+      delete:async()=>{const r=await sb.from(TBL).delete().eq('collection',p).eq('id',id);if(r.error)throw r.error;if(ready[p]){rowsOf(p).delete(id);emit(p)}}}},
     onSnapshot(cb,err){
-      let dead=false,timer=null;
-      const load=async()=>{try{const rows=await fetchAll(p);if(dead)return;const docs=rows.map(r=>({id:r.id,exists:true,data:()=>r.data}));cb({docs,size:docs.length,empty:!docs.length})}catch(e){if(!dead&&err)err(e)}};
-      const kick=()=>{clearTimeout(timer);timer=setTimeout(load,150)};
-      load();(subs[p]=subs[p]||new Set()).add(load);
-      const ch=sb.channel('c'+Math.random().toString(36).slice(2)).on('postgres_changes',{event:'*',schema:'public',table:TBL},pl=>{const r=(pl.new&&pl.new.collection)?pl.new:pl.old;if(!r||!r.collection||r.collection===p)kick()}).subscribe();
-      const poll=setInterval(load,30000);
-      return ()=>{dead=true;if(subs[p])subs[p].delete(load);clearTimeout(timer);clearInterval(poll);try{sb.removeChannel(ch)}catch(e){}}}}}};
+      const x={cb,err};(subs[p]=subs[p]||new Set()).add(x);
+      if(ready[p])setTimeout(()=>{try{cb(snap(p))}catch(e){}},0);
+      else if(!pend[p])pend[p]=fetchAll(p).catch(e=>fail(p,e)).finally(()=>{delete pend[p]});
+      return ()=>{subs[p].delete(x);if(!subs[p].size){ready[p]=false;delete cache[p]}}}}}};
 }
 function showAuth(msg){
   let a=$('#auth');if(!a){a=document.createElement('div');a.id='auth';document.body.appendChild(a)}
-  a.hidden=false;
+  a.hidden=false;S.authMsg=msg;
   const cfg=msg==='config';
-  a.innerHTML='<div class="wrap" style="max-width:420px"><img class="logo" style="max-width:300px" src="'+LOGO+'" alt="Boutik’n Dina">'+
+  a.innerHTML='<div class="wrap" style="max-width:420px"><div class="authbar">'+flagBtn()+'</div><img class="logo" style="max-width:300px" src="'+LOGO+'" alt="Boutik’n Dina">'+
    (cfg?'<div class="card"><h3>Configuration à faire</h3><p class="muted">Ouvrez le fichier index.html et remplacez SB_URL et SB_KEY par l’adresse et la clé publique de votre projet Supabase.</p></div>':
    '<form class="card" id="auth-form"><h3>Connexion</h3><div class="field"><label for="au-email">E-mail</label><input id="au-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off"></div>'+
    '<div class="field"><label for="au-pass">Mot de passe</label><input id="au-pass" type="password" autocomplete="current-password"></div>'+
-   '<div class="err" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div><button class="btn" id="au-btn" type="submit">Se connecter</button></form>')+'</div>';
+   '<div class="err" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div><button class="btn" id="au-btn" type="submit">Se connecter</button></form>')+'<div class="foot">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</div></div>';
 }
 function hideAuth(){const a=$('#auth');if(a)a.hidden=true}
 async function login(){
@@ -340,14 +683,16 @@ async function login(){
   let r;try{r=await sb.auth.signInWithPassword({email:em,password:pw})}catch(e){r={error:{message:(e&&e.message)||'erreur réseau'}}}
   b.disabled=false;
   if(r.error||!r.data||!r.data.user){const m=(r.error&&r.error.message)||'';
-    er.textContent=/invalid login|invalid credentials/i.test(m)?'E-mail ou mot de passe incorrect.':/not confirmed/i.test(m)?'Compte non confirmé. Dans Supabase (Authentication, Users), confirmez ce compte.':'Connexion impossible. Vérifiez internet.'+(m?' Détail : '+m:'');return}
+    er.textContent=/banned/i.test(m)?'Votre accès est suspendu. Contactez l’administrateur.':/invalid login|invalid credentials/i.test(m)?'E-mail ou mot de passe incorrect.':/not confirmed/i.test(m)?'Compte non confirmé. Dans Supabase (Authentication, Users), confirmez ce compte.':'Connexion impossible. Vérifiez internet.'+(m?' Détail : '+m:'');return}
   await start(r.data.user);
 }
 let started=false;
 async function start(u){
   if(started)return;started=true;
+  try{const st=await sb.rpc('my_status');if(st&&st.data&&st.data.banned){await banLock();return}}catch(e){}
   S.uid=u.id;hideAuth();db=sbDb();
   try{const r=await sb.rpc('is_admin');S.role=r.data===true}catch(e){}
+  if(S.role){loadAdminMsgs();loadUsers()}
   listen('sales','sales');listen('stock','stock');listen('expenses','exp');listen('vendors','vendors');
   if(S.tab==='profil')openChat(S.uid);
   refresh();
@@ -383,17 +728,15 @@ function avatar(v,cls){
 function paint(){
   $('#app').innerHTML=
    '<header class="top"><div class="wrap"><div class="brand"><small>MORAMANGA</small><b>Boutik’n Dina</b></div>'+
-   '<button class="me" data-tab="profil" aria-label="Mon profil"><span class="n" id="me-n"></span><span id="me-av"></span></button></div><span id="neon" aria-hidden="true"></span></header>'+
-   '<div id="net"></div><main class="wrap" id="view"></main>'+
+   '<div class="hbtns"><button type="button" class="pill" data-act="contact" aria-label="Me contacter">'+ICON_MSG+'<span>Me contacter</span></button>'+flagBtn()+'</div></div><span id="neon" aria-hidden="true"></span></header>'+
+   '<div id="net"></div><div id="scroll"><main class="wrap" id="view"></main><footer class="foot wrap">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</footer></div>'+
    '<nav class="tabbar" aria-label="Sections"><div class="wrap">'+TABS.map(t=>
-     '<button data-tab="'+t[0]+'" id="tb-'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg>'+t[1]+'</button>').join('')+'</div></nav>';
+     '<button data-tab="'+t[0]+'" id="tb-'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg>'+t[1]+(t[0]==='compte'||t[0]==='profil'?'<i class="bdg" id="bd-'+t[0]+'" hidden></i>':'')+'</button>').join('')+'</div></nav>';
   setTab(S.tab);
 }
 function paintHeader(){
-  const n=$('#me-n');if(!n)return;
-  n.textContent=S.me?myName():'';
-  $('#me-av').innerHTML=avatar(S.me);
-  const net=$('#net');
+  const net=$('#net');if(!net)return;
+  updBadges();
   net.innerHTML=S.local?'<div class="net-off">Mode hors ligne : les données restent sur cet appareil.</div>':
     (S.slow&&!S.loaded?'<div class="net-off">Données inaccessibles pour le moment. Vérifiez la connexion.'+(S.errMsg?'<br><small>Détail : '+esc(S.errMsg)+'</small>':'')+'</div>':'');
 }
@@ -405,8 +748,9 @@ function setTab(t){
   if(t==='vente'){renderPicker('v');$('#v-price').innerHTML=priceOpts(10000)}
   if(t==='stock')renderPicker('s');
   if(t==='profil'&&S.uid)openChat(S.uid);
-  if(t==='admin'&&S.admin){$('#adm-chat').hidden=!S.chatName;if(S.chatName)openChat(S.chatId)}
-  paintHeader();update();window.scrollTo(0,0);
+  if(t!=='admin')S.achat=null;
+  if(t==='admin'&&S.admin){paintAdmSub();if(S.asub==='msg'){if(S.achat)openChat(S.achat);renderAdmMsg(true)}if(S.asub==='users')renderAdmUsers(true)}
+  paintHeader();update();{const sc=$('#scroll');if(sc)sc.scrollTop=0}
 }
 function refresh(){S.me=S.vendors.find(v=>v.id===S.uid)||null;paintHeader();update()}
 function update(){const f={home:uHome,vente:uVente,stock:uStock,dep:uDep,compte:uCompte,profil:uProfil,admin:uAdmin}[S.tab];if(f)f()}
@@ -434,13 +778,13 @@ function shell(t){
     '<div class="field"><label for="p-tel">Numéro de téléphone</label><input id="p-tel" type="tel" inputmode="tel" autocomplete="tel"></div>'+
     '<div class="field"><label for="p-pdv">Point de vente</label><input id="p-pdv"></div><button class="btn" data-act="saveprofil">Enregistrer mon profil</button></div>'+
     '<h3>Message privé</h3><div class="card"><div class="msgs" id="chat-list-p"></div><form class="chat-form" data-send="p"><input id="chat-in-p" placeholder="Écrire à l’administrateur" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>'+
-    '<button class="btn ghost" data-tab="admin">Espace administrateur</button><button class="btn danger" data-act="logout">Se déconnecter</button>';
+    '<div class="note"><b>Économiseur de données</b> · Activé en permanence<br><small>Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l’application est en arrière-plan.</small></div>'+'<button class="btn ghost" data-tab="admin"><span>Espace administrateur</span><i class="bdg inl" id="bd-adm" hidden></i></button><button class="btn danger" data-act="logout">Se déconnecter</button>';
   if(t==='admin'){
     if(!S.admin)return '<h2>Espace administrateur</h2><div class="card"><div class="field"><label for="a-user">Pseudo</label><input id="a-user" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'+
       '<div class="field"><label for="a-pass">Mot de passe</label><input id="a-pass" type="password" inputmode="numeric" autocomplete="new-password"></div><div class="err" id="a-err" role="alert"></div><button class="btn" data-act="alogin">Se connecter</button></div>';
-    return '<h2>Espace Dina</h2><div class="tiles" id="adm-kpi"></div><h3>Chiffres par produit</h3><div class="field"><label for="a-day">Journée</label><input id="a-day" type="date" value="'+S.adate+'" max="'+TODAY+'"></div><div id="adm-day"></div><h3>Vendeurs</h3><div id="adm-vendors"></div>'+
-      '<div class="card" id="adm-chat" hidden><h3 id="adm-chat-head"></h3><div class="msgs" id="chat-list-a"></div><form class="chat-form" data-send="a"><input id="chat-in-a" placeholder="Votre message" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>'+
-      '<div class="card" id="adm-data"></div><button class="btn ghost" data-act="alogout">Quitter l’espace administrateur</button>';
+    return '<h2>Espace Dina</h2><div class="subtabs" id="adm-sub"></div>'+
+      '<div id="adm-stats"><div class="tiles" id="adm-kpi"></div><h3>Chiffres par produit</h3><div class="field"><label for="a-day">Journée</label><input id="a-day" type="date" value="'+S.adate+'" max="'+TODAY+'"></div><div id="adm-day"></div><h3>Vendeurs</h3><div id="adm-vendors"></div>'+
+      '<div class="card" id="adm-data"></div></div><div id="adm-msg" hidden></div><div id="adm-users" hidden></div><button class="btn ghost" data-act="alogout" style="margin-top:14px">Quitter l’espace administrateur</button>';
   }
   return '';
 }
@@ -472,7 +816,7 @@ function calHTML(){
   const y=S.hy,m=S.hm,sel=S.hsel,sp=parts(sel);
   const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),mk=y+'-'+pad(m+1);
   const has=new Set(S.sales.filter(x=>monthOf(x.day)===mk).map(x=>+x.day.slice(8)));
-  let g='';'LMMJVSD'.split('').forEach(c=>{g+='<b>'+c+'</b>'});
+  let g='';WK.forEach(c=>{g+='<b>'+c+'</b>'});
   for(let i=0;i<off;i++)g+='<span></span>';
   for(let d=1;d<=n;d++){const k=mk+'-'+pad(d);g+='<button type="button" class="'+(k===TODAY?'t ':'')+(k===sel?'s ':'')+(has.has(d)?'h':'')+'" data-act="calday" data-v="'+k+'" aria-label="'+d+' '+MONTHS[m]+' '+y+'"'+(k===sel?' aria-pressed="true"':'')+'>'+d+'</button>'}
   return '<section class="cal" aria-label="Calendrier"><div class="cal-top"><button type="button" class="cal-nav" data-act="cprev" aria-label="Mois précédent">‹</button><span>'+MONTHS[m]+' '+y+'</span><button type="button" class="cal-nav" data-act="cnext" aria-label="Mois suivant">›</button></div>'+
@@ -629,6 +973,7 @@ function renderMsgs(){
   el.innerHTML=S.msgs.length?S.msgs.map(m=>'<div class="msg '+(m.from===mine?'me':'')+'"><small>'+esc(m.name||'')+'</small>'+esc(m.text)+'</div>').join(''):
     '<div class="empty">Aucun message. Écrivez le premier.</div>';
   el.scrollTop=el.scrollHeight;
+  if(side==='a'&&S.achat)markRead(S.achat);
 }
 async function sendMsg(side){
   const inp=$('#chat-in-'+side),t=inp.value.trim();if(!t||!S.chatId)return;inp.value='';
@@ -681,7 +1026,7 @@ function uAdmin(){
   const exn=S.sales.filter(x=>x.ex).length+S.stock.filter(x=>x.ex).length+S.exp.filter(x=>x.ex).length;
   $('#adm-data').innerHTML='<h3>Données</h3><p class="muted small" style="margin:0 0 10px">Créez les comptes des vendeurs dans Supabase (Authentication, Users).</p>'+
     (exn?'<button class="btn danger" data-act="clearex">Supprimer les données d’exemple ('+exn+')</button>':'<span class="badge ok">Aucune donnée d’exemple</span>');
-  if(S.chatName){$('#adm-chat-head').textContent='Message à '+S.chatName;renderMsgs()}
+  paintAdmSub();if(S.asub==='msg')renderAdmMsg();if(S.asub==='users')renderAdmUsers();
 }
 async function clearEx(){
   if(busy)return;busy=true;
@@ -709,6 +1054,9 @@ async function act(a,t){
   const id=t.dataset.id;
   switch(a){
    case 'close':closeSheet();break;
+   case 'contact':openContact();break;
+   case 'lang':setLang(LANG==='mg'?'fr':'mg');break;
+   case 'copy':copyTxt(t.dataset.v);break;
    case 'cprev':goMonth(-1);break;
    case 'cnext':goMonth(1);break;
    case 'calday':goDay(t.dataset.v);break;
@@ -735,8 +1083,14 @@ async function act(a,t){
    case 'saveprofil':saveProfil();break;
    case 'alogin':{const u=$('#a-user').value.trim().toLowerCase(),p=$('#a-pass').value;
      if(u==='dina'&&p==='2601'){if(S.role){S.admin=true;setTab('admin')}else $('#a-err').textContent='Ce compte n’a pas le rôle administrateur. Voir le fichier SQL.'}else $('#a-err').textContent='Pseudo ou mot de passe incorrect.';break}
-   case 'alogout':S.admin=false;S.chatName='';setTab('profil');break;
-   case 'chatwith':S.chatName=t.dataset.name;openChat(id);$('#adm-chat').hidden=false;$('#adm-chat-head').textContent='Message à '+S.chatName;renderMsgs();$('#adm-chat').scrollIntoView({behavior:'smooth',block:'center'});break;
+   case 'alogout':S.admin=false;S.achat=null;S.asub='stats';setTab('profil');break;
+   case 'chatwith':if(S.achat===id&&S.asub==='msg')closeAchat();else openAchat(id);break;
+   case 'chatclose':closeAchat();break;
+   case 'asub':setAsub(t.dataset.v);break;
+   case 'uload':S.users=null;renderAdmUsers(true);break;
+   case 'uban':banUser(t);break;
+   case 'upseudo':pseudoSheet(id);break;
+   case 'psave':savePseudo(id);break;
   }
 }
 document.addEventListener('click',e=>{
