@@ -337,9 +337,10 @@ async function login(){
   const em=$('#au-email').value.trim(),pw=$('#au-pass').value,er=$('#au-err'),b=$('#au-btn');
   if(!em||!pw){er.textContent='Saisissez l’e-mail et le mot de passe.';return}
   b.disabled=true;er.textContent='';
-  let r;try{r=await sb.auth.signInWithPassword({email:em,password:pw})}catch(e){r={error:{message:'network'}}}
+  let r;try{r=await sb.auth.signInWithPassword({email:em,password:pw})}catch(e){r={error:{message:(e&&e.message)||'erreur réseau'}}}
   b.disabled=false;
-  if(r.error||!r.data||!r.data.user){er.textContent=/invalid/i.test((r.error&&r.error.message)||'')?'E-mail ou mot de passe incorrect.':'Connexion impossible. Vérifiez internet.';return}
+  if(r.error||!r.data||!r.data.user){const m=(r.error&&r.error.message)||'';
+    er.textContent=/invalid login|invalid credentials/i.test(m)?'E-mail ou mot de passe incorrect.':/not confirmed/i.test(m)?'Compte non confirmé. Dans Supabase (Authentication, Users), confirmez ce compte.':'Connexion impossible. Vérifiez internet.'+(m?' Détail : '+m:'');return}
   await start(r.data.user);
 }
 let started=false;
