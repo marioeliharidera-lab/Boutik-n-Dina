@@ -217,7 +217,6 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .subtabs{display:flex;gap:6px;margin:0 0 12px}
 .sub{flex:1 1 0;min-width:0;min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 4px}
 .sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.subtabs .sub{min-height:72px;border-radius:16px;font-size:14px}
 .sub.on{border-color:var(--neon);color:var(--accent);box-shadow:0 0 10px var(--glow)}
 .mhead{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}
 .mname{flex:1;min-width:0;text-align:left;font-weight:800;font-size:16px;border:1.5px solid var(--neon);border-radius:12px;background:var(--surface);cursor:pointer;padding:0 14px;min-height:44px;overflow-wrap:anywhere;box-shadow:0 0 10px var(--glow)}
@@ -227,10 +226,16 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .uem{overflow-wrap:anywhere;min-width:0}
 .uact{display:flex;gap:8px;margin-top:10px}.uact .btn{margin:0;flex:1;min-height:42px;font-size:14px}
 @media (prefers-reduced-motion:no-preference){.bdg{animation:bpulse 1.6s ease-in-out infinite}@keyframes bpulse{50%{transform:scale(1.15)}}}
-.pill{width:40px;height:40px;padding:0;border-radius:50%;justify-content:center}.pill span{display:none}
-.cbtns{display:flex;justify-content:center;gap:18px}.cbtns a{display:block}.cbtns .ci{width:56px;height:56px}.cbtns .ci svg{width:28px;height:28px}
-.csign{font-family:'Dancing Script',cursive;font-size:17px;display:block}
-.eco{width:48px;height:48px;border-radius:50%;border:2px solid #22a85a;color:#22a85a;background:none;display:grid;place-items:center;margin:0 auto 12px;cursor:pointer}.eco.off{border-color:#e53935;color:#e53935}.eco svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.okmsg{color:var(--ok);font-weight:700;font-size:14px;min-height:1.4em;margin:6px 0}
+.badge.warn{background:#FFE9B8;color:#7A4B00}.badge.bad{background:#FFD6DC;color:#9B0F2B}
+.acards{display:grid;gap:10px;margin-bottom:12px}
+.acard{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--neon);border-radius:16px;background:var(--surface);box-shadow:0 0 12px var(--glow);text-align:left;cursor:pointer;width:100%;color:var(--ink)}
+.acard .ai{width:46px;height:46px;border-radius:14px;background:var(--btn);color:var(--onbtn);display:grid;place-items:center;flex:none}
+.acard .ai svg{width:26px;height:26px}
+.acard .at{flex:1;min-width:0;display:flex;flex-direction:column}
+.acard .at b{font-family:var(--display);font-size:18px}.acard .at small{color:var(--muted)}
+.idl{margin:8px 0}.idl span:nth-child(odd){color:var(--muted)}.act{margin:6px 0}
+.uact{flex-wrap:wrap}.uact .btn{flex:1 1 40%}
 </style>
 </head><body>
 <div id="app"></div>
@@ -328,10 +333,12 @@ const DICT={
 'Me contacter':'Mifandraisa amiko','Contact':'Fifandraisana','Téléphone':'Telefaona','Copier':'Adikao','Copié':'Voadika','Langue':'Fiteny',
 'Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.':'Izaho no mpamorona ity application ity. Afaka manamboatra logo, tranonkala ho an\'ny varotra, na application fanaraha-maso ho anao aho.',
 'Je peux vous créer :':'Afaka manamboatra ho anao aho:','Un logo':'Logo','Un site pour les ventes':'Tranonkala ho an\'ny varotra','Des applications de suivi':'Application fanaraha-maso',
-'Année précédente':'Taona teo aloha','Année suivante':'Taona manaraka','Message':'Hafatra','Moins':'Ahena','Moins 500':'Ahena 500','Plus':'Ampitomboina','Plus 500':'Ampitomboina 500','Vendeuse, caissier…':'Mpivarotra, mpitam-bola…','Écrire à l\'administrateur':'Soraty ho an\'ny mpitantana','Votre message':'Ny hafatrao','Pseudo :':'Solonanarana :','Chiffres':'Isa','Comptes':'Kaonty','Actualiser':'Havaozina','Bannir':'Sakano','Rétablir':'Averina','Banni':'Voasakana','Actif':'Mavitrika','Admin':'Mpitantana','Libre':'Malalaka','Jamais connecté':'Mbola tsy niditra','Aucun compte.':'Tsy misy kaonty.','Compte banni':'Voasakana ny kaonty','Compte rétabli':'Naverina ny kaonty','Confirmer le bannissement':'Hamafiso ny fisakanana','Action impossible':'Tsy azo atao','Fermer le message':'Akatona ny hafatra','Économiseur de données':'Mpitahiry angona','Activé en permanence':'Mandeha mandrakariva','Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l\'application est en arrière-plan.':'Mamaky indray mandeha rehefa manomboka, avy eo ny vaovao ihany. Tsy mivaingana rehefa any aoriana ny application.','Chargement des données…':'Mampiditra angona…','Votre accès est suspendu. Contactez l\'administrateur.':'Voasakana ny fidiranao. Mifandraisa amin\'ny mpitantana.','Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).':'Tsy hita ny lisitra. Alefaso ny rakitra supabase-update.sql ao amin\'ny Supabase (SQL Editor).','Enregistrement impossible':'Tsy voatahiry','Appeler':'Antso','Écrire sur WhatsApp':'Soraty amin\'ny WhatsApp','Ouvrir Facebook':'Sokafy ny Facebook','Section':'Fizarana','Sections':'Fizarana'
+'Année précédente':'Taona teo aloha','Année suivante':'Taona manaraka','Message':'Hafatra','Moins':'Ahena','Moins 500':'Ahena 500','Plus':'Ampitomboina','Plus 500':'Ampitomboina 500','Vendeuse, caissier…':'Mpivarotra, mpitam-bola…','Écrire à l\'administrateur':'Soraty ho an\'ny mpitantana','Votre message':'Ny hafatrao','Pseudo :':'Solonanarana :','Chiffres':'Isa','Comptes':'Kaonty','Actualiser':'Havaozina','Bannir':'Sakano','Rétablir':'Averina','Banni':'Voasakana','Actif':'Mavitrika','Admin':'Mpitantana','Libre':'Malalaka','Jamais connecté':'Mbola tsy niditra','Aucun compte.':'Tsy misy kaonty.','Compte banni':'Voasakana ny kaonty','Compte rétabli':'Naverina ny kaonty','Confirmer le bannissement':'Hamafiso ny fisakanana','Action impossible':'Tsy azo atao','Fermer le message':'Akatona ny hafatra','Économiseur de données':'Mpitahiry angona','Activé en permanence':'Mandeha mandrakariva','Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l\'application est en arrière-plan.':'Mamaky indray mandeha rehefa manomboka, avy eo ny vaovao ihany. Tsy mivaingana rehefa any aoriana ny application.','Chargement des données…':'Mampiditra angona…','Votre accès est suspendu. Contactez l\'administrateur.':'Voasakana ny fidiranao. Mifandraisa amin\'ny mpitantana.','Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).':'Tsy hita ny lisitra. Alefaso ny rakitra supabase-update.sql ao amin\'ny Supabase (SQL Editor).','Enregistrement impossible':'Tsy voatahiry','Personnel':'Mpiasa','Retour':'Hiverina','Ventes, bénéfices et dépenses par jour':'Varotra, tombony ary fandaniana isan\'andro','Discussions avec le personnel':'Resaka amin\'ny mpiasa','En attente':'Miandry','En attente d\'approbation':'Miandry ny fankatoavana','Approuver':'Ankatoavina','Refuser':'Laozina','Confirmer le refus':'Hamafiso ny fandavana','Compte approuvé':'Nankatoavina ny kaonty','Modifier':'Ovaina','•••• (chiffré, non lisible)':'•••• (voafafina, tsy azo vakiana)','Administrateurs':'Mpitantana','Ventes aujourd\'hui':'Varotra anio','Bénéfice aujourd\'hui':'Tombony anio','Dernière vente':'Varotra farany','Résumé de la vente journalière':'Famintinana ny varotra isan\'andro','Aucun personnel pour le moment.':'Tsy mbola misy mpiasa.','Créer un compte':'Hamorona kaonty','Créer mon compte':'Amorony ny kaontiko','Pseudo ou e-mail':'Solonanarana na mailaka','Votre compte sera ouvert après approbation par l\'administrateur.':'Hosokafana ny kaontinao rehefa nankatoavin\'ny mpitantana.','Compte créé. Il sera ouvert après approbation par l\'administrateur.':'Voaforona ny kaonty. Hosokafana rehefa nankatoavin\'ny mpitantana.','Votre compte est en attente d\'approbation par l\'administrateur.':'Miandry ny fankatoavan\'ny mpitantana ny kaontinao.','Accès réservé.':'Voafetra ny fidirana.','Nouveau mot de passe':'Tenimiafina vaovao','Au moins 4 caractères.':'Farafaharatsiny 4 tarehintsoratra.','Mot de passe modifié':'Voaova ny tenimiafina','Pseudo : 3 à 20 caractères (lettres, chiffres, . _ -).':'Solonanarana: 3 hatramin\'ny 20 tarehintsoratra (litera, isa, . _ -).','Ce pseudo est déjà pris.':'Efa nisy naka io solonanarana io.','Cet e-mail est déjà inscrit.':'Efa voasoratra io mailaka io.','E-mail non valide.':'Tsy mety ny mailaka.','Mot de passe : au moins 4 caractères.':'Tenimiafina: farafaharatsiny 4 tarehintsoratra.','Saisissez le pseudo et le mot de passe.':'Ampidiro ny solonanarana sy ny tenimiafina.','Pseudo, e-mail ou mot de passe incorrect.':'Diso ny solonanarana, mailaka na tenimiafina.','Trop de tentatives. Réessayez plus tard.':'Be loatra ny fanandramana. Andramo any aoriana.','Création impossible. Vérifiez internet.':'Tsy azo noforonina. Jereo ny aterineto.','Modifier le pseudo':'Ovay ny solonanarana','Mot de passe : ':'Tenimiafina : ','Appeler':'Antso','Écrire sur WhatsApp':'Soraty amin\'ny WhatsApp','Ouvrir Facebook':'Sokafy ny Facebook','Section':'Fizarana','Sections':'Fizarana'
 };
 const DK={};Object.keys(DICT).forEach(k=>{DK[k.replace(/’/g,"'")]=DICT[k]});
 const RULES=[
+ [/^(\d+|…) membres$/,(m,a)=>a+' mpiasa'],
+ [/^Création impossible\. Vérifiez internet\. Détail : (.+)$/,(m,a)=>'Tsy azo noforonina. Antsipiriany : '+a],
  [/^Pseudo : (.+)$/,(m,a)=>'Solonanarana : '+a],
  [/^Dernière connexion : (.+)$/,(m,a)=>'Fidirana farany : '+a],
  [/^Mouvements du (.+)$/,(m,a)=>'Hetsika amin\'ny '+a],
@@ -392,7 +399,7 @@ function setLang(l){
  LANG=l;try{localStorage.setItem('bd_lang',l)}catch(e){}
  applyLang();closeSheet();
  const a=$('#auth');
- if(a&&!a.hidden){const e=($('#au-email')||{}).value||'',p=($('#au-pass')||{}).value||'';showAuth(S.authMsg);if($('#au-email'))$('#au-email').value=e;if($('#au-pass'))$('#au-pass').value=p}
+ if(a&&!a.hidden){const ids=['au-id','au-pseudo','au-email','au-tel','au-pass'],v={};ids.forEach(i=>{v[i]=($('#'+i)||{}).value||''});showAuth(S.authMsg,S.authOk);ids.forEach(i=>{if($('#'+i))$('#'+i).value=v[i]})}
  paint();
 }
 const ICON_FB='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></svg>';
@@ -402,10 +409,11 @@ const ICON_MSG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" st
 const ICON_COPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const CT={fb:'https://web.facebook.com/mario.spiritus.sanctus/',tel:'+261343273992',wa:'https://wa.me/261343273992'};
 function openContact(){
-  const c=(h,cl,ic,l)=>'<a href="'+h+'" target="_blank" rel="noopener" aria-label="'+l+'"><span class="ci '+cl+'">'+ic+'</span></a>';
-  openSheet('<div class="note" style="display:block">Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.</div><div class="cbtns">'+
-   c(CT.fb,'fb',ICON_FB,'Facebook')+c('tel:'+CT.tel,'ph',ICON_TEL,'Téléphone')+c(CT.wa,'wa',ICON_WA,'WhatsApp')+
-   '</div><button class="btn ghost" data-act="close" aria-label="Fermer" style="margin-top:14px">✕</button>');
+ openSheet('<h3 style="margin-top:0">Me contacter</h3><p class="muted" style="margin:0 0 14px">Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.</p><div class="ctl">'+
+  '<div class="ctw"><a class="ctr" href="'+CT.fb+'" target="_blank" rel="noopener"><span class="ci fb">'+ICON_FB+'</span><span class="ctt"><b>Facebook</b><small data-nt>Mario Spiritus Sanctus</small></span></a></div>'+
+  '<div class="ctw"><a class="ctr" href="tel:'+CT.tel+'"><span class="ci ph">'+ICON_TEL+'</span><span class="ctt"><b>Téléphone</b><small data-nt>'+CT.tel+'</small></span></a><button type="button" class="ic" data-act="copy" data-v="'+CT.tel+'" aria-label="Copier">'+ICON_COPY+'</button></div>'+
+  '<div class="ctw"><a class="ctr" href="'+CT.wa+'" target="_blank" rel="noopener"><span class="ci wa">'+ICON_WA+'</span><span class="ctt"><b>WhatsApp</b><small data-nt>'+CT.tel+'</small></span></a><button type="button" class="ic" data-act="copy" data-v="'+CT.tel+'" aria-label="Copier">'+ICON_COPY+'</button></div></div>'+
+  '<button class="btn ghost" data-act="close" style="margin-top:14px">Fermer</button>');
 }
 async function copyTxt(v){let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}
  toast(ok?'Copié':v)}
@@ -418,9 +426,6 @@ function hash(s){let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCo
 const compact=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0).replace('.',',')+' M':n>=1000?Math.round(n/1000)+' k':String(Math.round(n));
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of [1,2,5,10]){if(v<=m*p)return m*p}return 10*p}
 const PRICES=[];for(let p=500;p<=200000;p+=500)PRICES.push(p);
-const ecoOn=()=>{try{return localStorage.getItem('bd-eco')!=='0'}catch(e){return true}};
-const ecoBtn=()=>'<button type="button" id="eco" class="eco'+(ecoOn()?'':' off')+'" aria-label="'+(ecoOn()?'Économiseur de données activé':'Économiseur de données désactivé')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4M10 20v-8M16 20V8M22 20V4"/>'+(ecoOn()?'':'<path d="M3 3l18 18"/>')+'</svg></button>';
-document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#eco')))return;try{localStorage.setItem('bd-eco',ecoOn()?'0':'1')}catch(x){}$('#eco').outerHTML=ecoBtn()});
 const priceOpts=sel=>PRICES.map(p=>'<option value="'+p+'"'+(p===sel?' selected':'')+'>'+fmt(p)+'</option>').join('');
 
 /* ---------- Catalogue ---------- */
@@ -436,29 +441,25 @@ const CAT={
   {id:'chauss',label:'Chaussures',subs:['Sandales','Kappa','Kiraro']},
   {id:'sacs',label:'Sacs',subs:['Poketra','Bandoulière','Sac à main','Pochette','Cartable']}]},
  bijou:{label:'Bijouterie',color:'var(--gold)',groups:[
-  {id:'kavina',label:'Kavina',brand:true},{id:'peratra',label:'Peratra',brand:true},{id:'collier',label:'Collier',brand:true},{id:'bracelet',label:'Bracelet',brand:true}]},
+  {id:'kavina',label:'Kavina',brand:true},{id:'peratra',label:'Peratra',brand:true},{id:'collier',label:'Collier',brand:true}]},
  elec:{label:'Électronique',color:'var(--violet)',groups:[
   {id:'son',label:'Son',subs:['Écouteur','Speaker','Casque']},
-  {id:'image',label:'Image',subs:['Écran','Projecteur','Autre']},
-  {id:'trepied',label:'Trépied',subs:[]},{id:'plus',label:'Plus',text:true}]},
- autres:{label:'Autres',color:'var(--muted)',groups:[{id:'libre',label:'Autres',free:true}]}
+  {id:'image',label:'Image',subs:['Écran','Projecteur','Autre']}]}
 };
 const grp=st=>CAT[st.cat].groups.find(g=>g.id===st.group);
-const PK={v:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:'',rayon:''},
-          s:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:'',rayon:''}};
+const PK={v:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:''},
+          s:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:''}};
 function productOf(st){
   const g=grp(st);const sub=g.subs&&g.subs.length?st.sub:'';let detail='';
-  if(g.free)detail=[st.rayon,st.text].map(s=>(s||'').trim()).filter(Boolean).join(' · ');
-  else if(g.brand)detail=[st.marque,st.kara].map(s=>s.trim()).filter(Boolean).join(' · ');
+  if(g.brand)detail=[st.marque,st.kara].map(s=>s.trim()).filter(Boolean).join(' · ');
   else if(g.text||/^autre/i.test(sub))detail=st.text.trim();
-  const valid=g.free?!!(st.text||'').trim():!(g.text||g.brand)||!!detail;
+  const valid=!(g.text||g.brand)||!!detail;
   return {cat:st.cat,group:g.id,sub,detail,valid,key:[st.cat,g.id,norm(sub),norm(detail)].join('|'),
     label:g.label+(sub?' › '+sub:'')+(detail?' · '+detail:'')};
 }
 function pickerHTML(id){
   const st=PK[id],c=CAT[st.cat],g=grp(st);let h='<div class="seg">';
   for(const k in CAT)h+='<button type="button" class="'+(k===st.cat?'on':'')+'" data-pk="'+id+'" data-f="cat" data-v="'+k+'">'+CAT[k].label+'</button>';
-  if(g.free){const f=(k,l)=>'<div class="field"><label for="'+id+'-'+k+'">'+l+'</label><input id="'+id+'-'+k+'" data-pk="'+id+'" data-f="'+k+'" value="'+esc(st[k]||'')+'" autocomplete="off"></div>';return h+'</div>'+f('rayon','Rayon')+f('text','Produit')}
   h+='</div><div class="field"><label for="'+id+'-group">Rayon</label><select id="'+id+'-group" data-pk="'+id+'" data-f="group">'+
     c.groups.map(x=>'<option value="'+x.id+'"'+(x.id===st.group?' selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div>';
   if(g.subs&&g.subs.length)h+='<div class="field"><label for="'+id+'-sub">Produit</label><select id="'+id+'-sub" data-pk="'+id+'" data-f="sub">'+
@@ -510,7 +511,7 @@ function openChat(vid){
     e=>{S.msgs=[];renderMsgs()});
 }
 /* ---------- Pastilles, messages privés, comptes ---------- */
-Object.assign(S,{asub:'stats',achat:null,users:null,usersErr:'',amsgs:new Map()});
+Object.assign(S,{amode:'login',myPseudo:'',asub:'home',achat:null,users:null,usersErr:'',amsgs:new Map()});
 const PSEUDO_CODE={'dinaniriantsoar@gmail.com':'Dina'};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -543,25 +544,59 @@ function updBadges(){
   if(S.role&&S.loaded){if(!lsGet('bd_saleseen')){let mx=Date.now();S.sales.forEach(s=>{if(s.ts>mx)mx=s.ts});lsSet('bd_saleseen',String(mx))}
     if(S.tab==='compte')markSalesSeen()}
   const m=unreadTotal();
-  setB('#bd-compte',newSaleCount());setB('#bd-profil',m);setB('#bd-adm',m);setB('#bd-msg',m);
+  const pc=pendingCount();setB('#bd-compte',newSaleCount());setB('#bd-profil',m+pc);setB('#bd-adm',m+pc);setB('#bd-msg',m);setB('#bd-pend',pc);
 }
-const admSubs=()=>[['stats','Chiffres'],['msg','Message privé'],['users','Personnel']];
+const admSubs=()=>[['stats','Chiffres'],['staff','Personnel'],['msg','Message']];
+const PW_SFX='#Bdina';
+const pwFor=p=>String(p)+PW_SFX;
+const ADM_ICON={
+ stats:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ staff:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.700 1.900 6.500 5.500M16 5a3.500 3.500 0 0 1 0 7M18 14.800c1.900.7 3.100 2.300 3.500 5.200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ msg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'};
+function pendingCount(){return S.role&&S.users?S.users.filter(u=>!u.is_admin&&u.approved===false&&!u.banned).length:0}
 function paintAdmSub(){
-  const el=$('#adm-sub');if(!el)return;
-  el.innerHTML=admSubs().map(x=>'<button type="button" class="sub'+(S.asub===x[0]?' on':'')+'" data-act="asub" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+(x[0]==='msg'?'<i class="bdg inl" id="bd-msg" hidden></i>':'')+'</button>').join('');
-  ['stats','msg','users'].forEach(k=>{const e=$('#adm-'+k);if(e)e.hidden=S.asub!==k});
+  const nav=$('#adm-sub'),home=$('#adm-home');if(!nav||!home)return;
+  const t=admSubs().find(x=>x[0]===S.asub);
+  nav.innerHTML=t?'<div class="mhead"><button type="button" class="mname" data-act="asub" data-v="home" data-nt><span>←</span> <span>Retour</span></button><span class="badge" style="align-self:center;font-size:14px">'+t[1]+'</span></div>':'';
+  home.hidden=!!t;
+  ['stats','staff','msg'].forEach(k=>{const e=$('#adm-'+k);if(e)e.hidden=S.asub!==k});
+  if(!t){
+    const sub={stats:'Ventes, bénéfices et dépenses par jour',staff:(S.users?S.users.filter(u=>!u.is_admin&&u.approved!==false).length:'…')+' membres',msg:'Discussions avec le personnel'};
+    home.innerHTML='<div class="acards">'+admSubs().map(x=>'<button type="button" class="acard" data-act="asub" data-v="'+x[0]+'"><span class="ai">'+ADM_ICON[x[0]]+'</span><span class="at"><b>'+x[1]+'</b><small>'+sub[x[0]]+'</small></span>'+
+      (x[0]==='staff'?'<i class="bdg inl" id="bd-pend" hidden></i>':x[0]==='msg'?'<i class="bdg inl" id="bd-msg" hidden></i>':'')+'</button>').join('')+'</div>';
+  }
   updBadges();
 }
 function setAsub(k){
-  S.asub=k;paintAdmSub();
-  if(k==='msg'){if(S.users===null)loadUsers();renderAdmMsg(true)}
-  if(k==='users')renderAdmUsers(true);
+  S.asub=k;paintAdmSub();uAdmin();
+  if(k==='staff'||k==='msg'){if(S.users===null)loadUsers()}
+  if(k==='staff')renderAdmStaff(true);
+  if(k==='msg')renderAdmMsg(true);
   const sc=$('#scroll');if(sc)sc.scrollTop=0;
+}
+function dayStats(vid,day){
+  const ts=S.sales.filter(s=>s.vid===vid&&s.day===day),te=S.exp.filter(e=>e.vid===vid&&e.day===day),T=totals(ts,te);
+  return {n:ts.length,qty:sum(ts,s=>s.qty),rev:T.rev,gross:T.gross,dep:T.dep,net:T.net,last:ts.reduce((m,s)=>Math.max(m,s.ts||0),0)};
+}
+function monthStats(vid,mk){const ts=S.sales.filter(s=>s.vid===vid&&monthOf(s.day)===mk);return {n:ts.length,rev:sum(ts,s=>s.price*s.qty),gross:totals(ts,[]).gross}}
+function actBlock(vid){
+  const d=dayStats(vid,TODAY),m=monthStats(vid,TODAY.slice(0,7)),lt=d.last?new Date(d.last):null;
+  return '<div class="sum small act">'+
+   '<span>Ventes aujourd’hui</span><span class="num">'+d.n+' · '+ar(d.rev)+'</span>'+
+   '<span>Bénéfice aujourd’hui</span><span class="num" style="color:var(--ok)">'+ar(d.gross)+'</span>'+
+   '<span>Dépenses du jour</span><span class="num">− '+ar(d.dep)+'</span>'+
+   '<span>Ce mois</span><span class="num">'+m.n+' · '+ar(m.rev)+'</span>'+
+   '<span>Bénéfice du mois</span><span class="num" style="color:var(--ok)">'+ar(m.gross)+'</span>'+
+   '<span>Dernière vente</span><span class="num">'+(lt?pad(lt.getHours())+':'+pad(lt.getMinutes()):'—')+'</span></div>';
+}
+function updMsum(){
+  const el=$('#adm-msum');if(!el||!S.achat)return;
+  el.innerHTML='<h3 style="margin-top:0">Résumé de la vente journalière</h3><p class="muted small" style="margin:0 0 8px;text-transform:capitalize">'+longDate(TODAY)+'</p>'+actBlock(S.achat).replace('<span>Ce mois</span>','<span>Ce mois</span>');
 }
 function people(){
   const m=new Map();
-  (S.users||[]).filter(u=>!u.is_admin).forEach(u=>m.set(u.user_id,{id:u.user_id,name:PSEUDO_CODE[(u.email||'').toLowerCase()]||u.pseudo||'',email:u.email||'',banned:!!u.banned}));
-  S.vendors.forEach(v=>{if(v.id===S.uid)return;const nm=[v.prenom,v.nom].filter(Boolean).join(' ');const o=m.get(v.id)||{id:v.id,name:'',email:''};if(nm)o.name=nm;m.set(v.id,o)});
+  (S.users||[]).filter(u=>!u.is_admin&&u.approved!==false).forEach(u=>m.set(u.user_id,{id:u.user_id,name:u.pseudo||'',email:u.email||'',banned:!!u.banned}));
+  S.vendors.forEach(v=>{if(v.id===S.uid)return;const nm=[v.prenom,v.nom].filter(Boolean).join(' ');const o=m.get(v.id);if(o&&nm&&!o.name)o.name=nm;if(!o)m.set(v.id,{id:v.id,name:nm,email:''})});
   S.amsgs.forEach(x=>{if(!m.has(x.vid)&&x.vid!==S.uid)m.set(x.vid,{id:x.vid,name:'',email:''})});
   return [...m.values()].map(o=>{o.name=o.name||(o.email?o.email.split('@')[0]:'Sans nom');o.n=unreadOf(o.id);return o}).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));
 }
@@ -571,12 +606,13 @@ function renderAdmMsg(force){
   if(!force&&el.dataset.sig===sig)return;el.dataset.sig=sig;
   if(S.achat){
     const p=ps.find(x=>x.id===S.achat)||{id:S.achat,name:'Sans nom'};
-    el.innerHTML='<div class="mhead"><button type="button" class="mname" data-act="chatwith" data-id="'+esc(p.id)+'" data-nt="1"><span data-nt>'+esc(p.name)+'</span></button><button type="button" class="ic" data-act="chatclose" aria-label="Fermer le message">✕</button></div>'+
-     '<div class="card"><button type="button" class="btn ghost" id="day-sum">Résumé de la vente du jour</button><div class="msgs" id="chat-list-a"></div><form class="chat-form" data-send="a"><input id="chat-in-a" placeholder="Votre message" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>';
-    renderMsgs();
+    el.innerHTML='<div class="mhead"><button type="button" class="mname" data-act="chatwith" data-id="'+esc(p.id)+'"><span data-nt>'+esc(p.name)+'</span></button><button type="button" class="ic" data-act="chatclose" aria-label="Fermer le message">✕</button></div>'+
+     '<div class="card" id="adm-msum"></div>'+
+     '<div class="card"><div class="msgs" id="chat-list-a"></div><form class="chat-form" data-send="a"><input id="chat-in-a" placeholder="Votre message" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>';
+    updMsum();renderMsgs();
   }else{
     el.innerHTML=ps.length?'<div class="rows">'+ps.map(p=>'<button type="button" class="rowi mrow" data-act="chatwith" data-id="'+esc(p.id)+'"><span class="t" data-nt>'+esc(p.name)+'</span><span class="r">'+(p.n?'<i class="bdg inl">'+(p.n>9?'9+':p.n)+'</i>':'')+'</span>'+(p.email?'<span class="muted small" data-nt>'+esc(p.email)+'</span>':'')+(p.banned?'<span class="badge bad">Banni</span>':'')+'</button>').join('')+'</div>':
-     '<div class="empty">Aucun vendeur n’a encore rempli son profil.</div>';
+     '<div class="empty">Aucun personnel pour le moment.</div>';
   }
 }
 function openAchat(id){
@@ -590,65 +626,80 @@ async function loadUsers(force){
   try{const r=await sb.rpc('admin_list_users');
     if(r.error){S.usersErr=r.error.message||'erreur';S.users=[]}else{S.usersErr='';S.users=r.data||[]}}
   catch(e){S.usersErr='erreur réseau';S.users=[]}
-  if(S.tab==='admin'){if(S.asub==='users')renderAdmUsers(true);if(S.asub==='msg')renderAdmMsg(true)}
+  if(S.tab==='admin'){paintAdmSub();if(S.asub==='staff')renderAdmStaff(true);if(S.asub==='msg')renderAdmMsg(true)}
 }
 const dFR=s=>{if(!s)return '';const d=new Date(s);return isNaN(d)?'':pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()};
-function renderAdmUsers(force){
-  const el=$('#adm-users');if(!el||S.asub!=='users')return;
+const telOf=u=>{const v=S.vendors.find(x=>x.id===u.user_id);return u.tel||(v&&v.tel)||''};
+function staffCard(u,adm){
+  const v=S.vendors.find(x=>x.id===u.user_id),pend=u.approved===false&&!u.banned;
+  const st=adm?'<span class="badge ok">Admin</span>':u.banned?'<span class="badge bad">Banni</span>':pend?'<span class="badge warn">En attente</span>':'<span class="badge ok">Actif</span>';
+  const last=dFR(u.last_sign_in_at),tel=telOf(u);
+  let h='<div class="card ucard"><div class="utop"><div class="vcard">'+avatar(v||null)+'<div style="min-width:0"><b class="uem" data-nt>'+esc(u.pseudo||'—')+'</b>'+(v&&(v.prenom||v.nom)?'<div class="muted small" data-nt>'+esc([v.prenom,v.nom].filter(Boolean).join(' '))+'</div>':'')+'</div></div>'+st+'</div>'+
+   '<div class="sum small idl"><span>Pseudo</span><span data-nt>'+(u.pseudo?esc(u.pseudo):'—')+'</span><span>Numéro de téléphone</span><span data-nt>'+(tel?esc(tel):'—')+'</span><span>E-mail</span><span data-nt style="overflow-wrap:anywhere">'+esc(u.email||'—')+'</span><span>Mot de passe</span><span>•••• (chiffré, non lisible)</span></div>';
+  if(!pend)h+='<div class="muted small" style="margin:4px 0 6px">'+(last?'Dernière connexion : '+last:'Jamais connecté')+'</div>'+actBlock(u.user_id);
+  h+='<div class="uact">';
+  if(pend)h+='<button type="button" class="btn" data-act="uapprove" data-id="'+esc(u.user_id)+'">Approuver</button><button type="button" class="btn danger" data-act="uban" data-id="'+esc(u.user_id)+'" data-ban="1">Refuser</button>';
+  else{
+    if(!adm)h+='<button type="button" class="btn ghost" data-act="chatwith" data-id="'+esc(u.user_id)+'">Message</button>';
+    h+='<button type="button" class="btn ghost" data-act="upseudo" data-id="'+esc(u.user_id)+'">Modifier</button><button type="button" class="btn ghost" data-act="upass" data-id="'+esc(u.user_id)+'">Mot de passe</button>';
+    if(!adm)h+='<button type="button" class="btn '+(u.banned?'ghost':'danger')+'" data-act="uban" data-id="'+esc(u.user_id)+'" data-ban="'+(u.banned?'0':'1')+'">'+(u.banned?'Rétablir':'Bannir')+'</button>';
+  }
+  return h+'</div></div>';
+}
+function renderAdmStaff(force){
+  const el=$('#adm-staff');if(!el||S.asub!=='staff')return;
   if(S.users===null){el.innerHTML='<div class="empty">Chargement des données…</div>';loadUsers();return}
-  let h='<button type="button" class="btn ghost" data-act="uload" style="margin-bottom:10px">Actualiser</button>';
+  const U=S.users;let h='<button type="button" class="btn ghost" data-act="uload" style="margin-bottom:10px">Actualiser</button>';
   if(S.usersErr)h+='<div class="note">Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).<br><small data-nt>'+esc(S.usersErr)+'</small></div>';
-  h+=S.users.map(u=>{
-    const em=(u.email||'').toLowerCase(),ps=PSEUDO_CODE[em]||u.pseudo||'';
-    const v=S.vendors.find(x=>x.id===u.user_id)||{},wait=u.approved===false&&!u.is_admin,mine=S.sales.filter(x=>x.vid===u.user_id),
-      td=mine.filter(x=>x.day===TODAY),mo=mine.filter(x=>monthOf(x.day)===TODAY.slice(0,7)),tot=a=>ar(sum(a,x=>x.price*x.qty)),id=esc(u.user_id);
-    const st=wait?'<span class="badge bad">En attente</span>':u.is_admin?'<span class="badge ok">Admin</span>':u.banned?'<span class="badge bad">Banni</span>':'<span class="badge ok">Actif</span>';
-    const last=dFR(u.last_sign_in_at);
-    return '<div class="card ucard"><div class="utop"><b class="uem" data-nt>'+esc(u.email||'—')+'</b>'+st+'</div>'+
-     '<div class="small">Pseudo : <b>'+(ps?'<span data-nt>'+esc(ps)+'</span>':'Libre')+'</b></div>'+
-     '<div class="small">Téléphone : <span data-nt>'+esc(v.tel||u.tel||'—')+'</span></div><div class="small">Mot de passe : ••••••</div>'+
-     '<div class="sum small" style="margin:8px 0"><span>Ventes aujourd’hui ('+td.length+')</span><span class="num">'+tot(td)+'</span><span>Ventes du mois ('+mo.length+')</span><span class="num">'+tot(mo)+'</span></div>'+
-     '<div class="muted small">'+(last?'Dernière connexion : '+last:'Jamais connecté')+'</div>'+
-     '<div class="uact">'+(wait?'<button type="button" class="btn" data-act="uok" data-id="'+id+'">Approuver</button>':'')+
-     '<button type="button" class="btn ghost" data-act="chatwith" data-id="'+id+'">Message</button><button type="button" class="btn ghost" data-act="upass" data-id="'+id+'">Mot de passe</button><button type="button" class="btn ghost" data-act="upseudo" data-id="'+esc(u.user_id)+'">Pseudo</button>'+
-     (u.is_admin?'':'<button type="button" class="btn '+(u.banned?'ghost':'danger')+'" data-act="uban" data-id="'+esc(u.user_id)+'" data-ban="'+(u.banned?'0':'1')+'">'+(u.banned?'Rétablir':'Bannir')+'</button>')+'</div></div>'}).join('');
-  if(!S.users.length&&!S.usersErr)h+='<div class="empty">Aucun compte.</div>';
+  const pend=U.filter(u=>!u.is_admin&&u.approved===false&&!u.banned),staff=U.filter(u=>!u.is_admin&&!(u.approved===false&&!u.banned)),adm=U.filter(u=>u.is_admin);
+  if(pend.length)h+='<h3>En attente d’approbation</h3>'+pend.map(u=>staffCard(u,false)).join('');
+  h+='<h3>Personnel</h3>'+(staff.length?staff.map(u=>staffCard(u,false)).join(''):'<div class="empty">Aucun personnel pour le moment.</div>');
+  if(adm.length)h+='<h3>Administrateurs</h3>'+adm.map(u=>staffCard(u,true)).join('');
   el.innerHTML=h;
-}
-async function approveUser(id){
-  try{const r=await sb.rpc('admin_approve',{target:id});if(r.error)throw r.error;toast('Compte approuvé');await loadUsers(true)}catch(e){toast('Action impossible')}
-}
-function passSheet(id){
-  openSheet('<h3 style="margin-top:0">Nouveau mot de passe</h3><div class="field"><input id="pw-in" type="password" autocomplete="new-password" placeholder="6 caractères minimum"></div><button class="btn" data-act="pwsave" data-id="'+esc(id)+'">Enregistrer</button><button class="btn ghost" data-act="close">Fermer</button>');
-}
-async function savePass(id){
-  const p=$('#pw-in').value;if(p.length<6){toast('6 caractères minimum');return}
-  try{const r=await sb.rpc('admin_set_password',{target:id,p});if(r.error)throw r.error;closeSheet();toast('Mot de passe modifié')}catch(e){toast('Action impossible')}
 }
 async function banUser(t){
   if(busy)return;const id=t.dataset.id,flag=t.dataset.ban==='1';
-  if(flag&&!confirmBtn(t,'Confirmer le bannissement'))return;
+  if(flag&&!confirmBtn(t,t.textContent==='Refuser'?'Confirmer le refus':'Confirmer le bannissement'))return;
   busy=true;
   try{const r=await sb.rpc('admin_set_ban',{target:id,flag});if(r.error)throw r.error;toast(flag?'Compte banni':'Compte rétabli');await loadUsers(true)}
   catch(e){toast('Action impossible')}finally{busy=false;S.confirm=false}
 }
+async function approveUser(id){
+  if(busy)return;busy=true;
+  try{const r=await sb.rpc('admin_set_approved',{target:id,flag:true});if(r.error)throw r.error;toast('Compte approuvé');await loadUsers(true)}
+  catch(e){toast('Action impossible')}finally{busy=false}
+}
 function pseudoSheet(id){
   const u=(S.users||[]).find(x=>x.user_id===id);if(!u)return;
   S.sheet={t:'pseudo',id};
-  openSheet('<h3 style="margin-top:0">Pseudo</h3><p class="muted small" data-nt style="margin:0 0 10px">'+esc(u.email||'')+'</p><div class="field"><input id="ps-in" maxlength="30" autocomplete="off" value="'+esc(PSEUDO_CODE[(u.email||'').toLowerCase()]||u.pseudo||'')+'"></div><button class="btn" data-act="psave" data-id="'+esc(id)+'">Enregistrer</button><button class="btn ghost" data-act="close">Fermer</button>');
+  openSheet('<h3 style="margin-top:0">Modifier</h3><p class="muted small" data-nt style="margin:0 0 10px">'+esc(u.email||'')+'</p><div class="field"><label for="ps-in">Pseudo</label><input id="ps-in" maxlength="20" autocomplete="off" autocapitalize="off" value="'+esc(u.pseudo||'')+'"></div><div class="field"><label for="tl-in">Numéro de téléphone</label><input id="tl-in" type="tel" inputmode="tel" maxlength="20" autocomplete="off" value="'+esc(telOf(u))+'"></div><div class="err" id="sh-err" role="alert"></div><button class="btn" data-act="psave" data-id="'+esc(id)+'">Enregistrer</button><button class="btn ghost" data-act="close">Fermer</button>');
 }
 async function savePseudo(id){
-  if(busy)return;busy=true;
-  try{const r=await sb.rpc('admin_set_pseudo',{target:id,p:($('#ps-in').value||'').trim()});if(r.error)throw r.error;closeSheet();toast('Profil enregistré');await loadUsers(true)}
-  catch(e){toast('Enregistrement impossible')}finally{busy=false}
+  if(busy)return;const p=($('#ps-in').value||'').trim(),t=($('#tl-in').value||'').trim();
+  if(p&&!/^[A-Za-z0-9._-]{3,20}$/.test(p)){$('#sh-err').textContent='Pseudo : 3 à 20 caractères (lettres, chiffres, . _ -).';return}
+  busy=true;
+  try{const r=await sb.rpc('admin_set_member',{target:id,p,t});if(r.error)throw r.error;closeSheet();toast('Profil enregistré');await loadUsers(true)}
+  catch(e){const m=(e&&e.message)||'';if($('#sh-err'))$('#sh-err').textContent=/duplicate|unique/i.test(m)?'Ce pseudo est déjà pris.':'Enregistrement impossible'}finally{busy=false}
+}
+function passSheet(id){
+  const u=(S.users||[]).find(x=>x.user_id===id);if(!u)return;
+  S.sheet={t:'pass',id};
+  openSheet('<h3 style="margin-top:0">Mot de passe</h3><p class="muted small" data-nt style="margin:0 0 10px">'+esc(u.pseudo||'')+' · '+esc(u.email||'')+'</p><div class="field"><label for="pw-in">Nouveau mot de passe</label><input id="pw-in" type="text" autocomplete="off" autocapitalize="off" maxlength="40"></div><div class="err" id="sh-err" role="alert"></div><button class="btn" data-act="psave2" data-id="'+esc(id)+'">Enregistrer</button><button class="btn ghost" data-act="close">Fermer</button>');
+}
+async function savePass(id){
+  if(busy)return;const p=($('#pw-in').value||'').trim();
+  if(p.length<4){$('#sh-err').textContent='Au moins 4 caractères.';return}
+  busy=true;
+  try{const r=await sb.rpc('admin_set_password',{target:id,pw:pwFor(p)});if(r.error)throw r.error;closeSheet();toast('Mot de passe modifié')}
+  catch(e){if($('#sh-err'))$('#sh-err').textContent='Enregistrement impossible'}finally{busy=false}
 }
 async function checkStatus(){
   if(!sb||!S.uid)return;
   try{const r=await sb.rpc('my_status');
-    if(r&&r.data&&r.data.banned)await banLock()}catch(e){}
+    if(r&&r.data&&(r.data.banned||r.data.pending))await banLock(r.data.banned?'banned':'pending')}catch(e){}
 }
 function resync(){loadAdminMsgs();checkStatus()}
-async function banLock(msg){started=false;try{await sb.auth.signOut()}catch(e){}showAuth(msg||'Votre accès est suspendu. Contactez l’administrateur.')}
+async function banLock(kind){started=false;try{await sb.auth.signOut()}catch(e){}showAuth(kind==='pending'?'Votre compte est en attente d’approbation par l’administrateur.':'Votre accès est suspendu. Contactez l’administrateur.')}
 /* ---------- Supabase : connexion et données ---------- */
 const TBL='records';
 function sbDb(){
@@ -673,7 +724,7 @@ function sbDb(){
     const c=r.collection;if(!ready[c]||!subs[c]||!subs[c].size)return;
     if(pl.eventType==='DELETE'){if(r.id===undefined){reload(c);return}rowsOf(c).delete(r.id)}else rowsOf(c).set(r.id,r.data);
     emit(c)}).subscribe(st=>{if(st==='SUBSCRIBED'){if(nsub++)reloadAll()}})}catch(e){}
-  setInterval(()=>{if(!document.hidden&&(!ecoOn()||Date.now()-lastSync>=180000))reloadAll()},30000);
+  setInterval(()=>{if(!document.hidden)reloadAll()},180000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>60000)reloadAll()});
   return {collection(p){return {
     doc(id){id=id||('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));return {id,
@@ -691,86 +742,73 @@ function sbDb(){
       else if(!pend[p])pend[p]=fetchAll(p).catch(e=>fail(p,e)).finally(()=>{delete pend[p]});
       return ()=>{subs[p].delete(x);if(!subs[p].size){ready[p]=false;delete cache[p]}}}}}};
 }
-function showAuth(msg){
+function showAuth(msg,ok){
   let a=$('#auth');if(!a){a=document.createElement('div');a.id='auth';document.body.appendChild(a)}
-  a.hidden=false;S.authMsg=msg;
-  const cfg=msg==='config';
+  a.hidden=false;S.authMsg=msg;S.authOk=!!ok;
+  const cfg=msg==='config',su=S.amode==='signup';
+  const tabs='<div class="subtabs" style="margin-bottom:12px"><button type="button" class="sub'+(su?'':' on')+'" data-act="amode" data-v="login"><span>Connexion</span></button><button type="button" class="sub'+(su?' on':'')+'" data-act="amode" data-v="signup"><span>Créer un compte</span></button></div>';
+  const msgH='<div class="'+(ok?'okmsg':'err')+'" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div>';
   a.innerHTML='<div class="wrap" style="max-width:420px"><div class="authbar">'+flagBtn()+'</div><img class="logo" style="max-width:300px" src="'+LOGO+'" alt="Boutik’n Dina">'+
    (cfg?'<div class="card"><h3>Configuration à faire</h3><p class="muted">Ouvrez le fichier index.html et remplacez SB_URL et SB_KEY par l’adresse et la clé publique de votre projet Supabase.</p></div>':
-   '<form class="card" id="auth-form"><h3>Connexion</h3><div class="field"><label for="au-email">E-mail</label><input id="au-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off"></div>'+
-   '<div class="field"><label for="au-pass">Mot de passe</label><input id="au-pass" type="password" autocomplete="current-password"></div>'+
-   '<div class="err" id="au-err" role="alert">'+(msg&&msg!=='config'?esc(msg):'')+'</div><button class="btn" id="au-btn" type="submit">Se connecter</button><button type="button" class="btn ghost" id="au-new">Créer un compte</button></form>')+'<div class="foot">Copyright © Produit Dérivé de Isa-IA<span class="csign">By Mario Eliharidera</span></div></div>';
-}
-function signupForm(){
-  const f=(id,l,t)=>'<div class="field"><label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+t+'" autocapitalize="off"></div>';
-  $('#auth-form').outerHTML='<div class="card" id="su"><h3>Créer un compte</h3>'+f('su-ps','Pseudo','text')+f('su-tel','Numéro de téléphone','tel')+f('su-em','E-mail','email')+f('su-pw','Mot de passe (6 caractères minimum)','password')+'<div class="err" id="su-err" role="alert"></div><button type="button" class="btn" id="su-ok">Envoyer la demande</button><button type="button" class="btn ghost" id="su-back">Retour</button></div>';
-}
-async function signup(b){
-  const v=i=>$('#'+i).value.trim(),er=$('#su-err'),ps=v('su-ps'),tel=v('su-tel'),em=v('su-em'),pw=$('#su-pw').value;
-  if(!ps||!tel||!em||pw.length<6){er.textContent='Remplissez tous les champs (mot de passe : 6 caractères minimum).';return}
-  b.disabled=true;er.textContent='';
-  try{
-    if(!await ensureSb())throw new Error('réseau');
-    const r=await sb.auth.signUp({email:em,password:pw,options:{data:{pseudo:ps,tel}}});
-    if(r.error)throw r.error;
-    if(r.data&&r.data.session)await sb.auth.signOut();
-    showAuth('Demande envoyée. Attendez l’approbation de l’administrateur.');
-  }catch(e){b.disabled=false;er.textContent='Création impossible. '+((e&&e.message)||'')}
-}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#au-new,#su-ok,#su-back,#day-sum');if(!t)return;
-  if(t.id==='au-new')signupForm();else if(t.id==='su-ok')signup(t);else if(t.id==='su-back')showAuth();else daySummary()});
-function daySummary(){
-  const i=$('#chat-in-a');if(!i)return;
-  const ts=S.sales.filter(x=>x.day===TODAY&&x.vid===S.achat);
-  i.value='Résumé du '+dFR(new Date())+' : '+ts.length+' vente(s), '+fmt(sum(ts,x=>x.qty))+' article(s), total '+ar(sum(ts,x=>x.price*x.qty));
+   '<form class="card" id="auth-form">'+tabs+(su?
+    '<div class="field"><label for="au-pseudo">Pseudo</label><input id="au-pseudo" maxlength="20" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'+
+    '<div class="field"><label for="au-email">E-mail</label><input id="au-email" type="email" autocomplete="email" inputmode="email" autocapitalize="off"></div>'+
+    '<div class="field"><label for="au-tel">Numéro de téléphone</label><input id="au-tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></div>'+
+    '<div class="field"><label for="au-pass">Mot de passe</label><input id="au-pass" type="password" autocomplete="new-password"></div>'+msgH+
+    '<button class="btn" id="au-btn" type="submit">Créer mon compte</button><p class="muted small" style="margin:10px 0 0">Votre compte sera ouvert après approbation par l’administrateur.</p>':
+    '<div class="field"><label for="au-id">Pseudo ou e-mail</label><input id="au-id" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'+
+    '<div class="field"><label for="au-pass">Mot de passe</label><input id="au-pass" type="password" autocomplete="current-password"></div>'+msgH+
+    '<button class="btn" id="au-btn" type="submit">Se connecter</button>')+'</form>')+'<div class="foot">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</div></div>';
 }
 function hideAuth(){const a=$('#auth');if(a)a.hidden=true}
 async function login(){
-  const em=$('#au-email').value.trim(),pw=$('#au-pass').value,er=$('#au-err'),b=$('#au-btn');
-  if(!em||!pw){er.textContent='Saisissez l’e-mail et le mot de passe.';return}
+  if(S.amode==='signup')return signup();
+  const id=($('#au-id').value||'').trim(),pw=$('#au-pass').value,er=$('#au-err'),b=$('#au-btn');
+  if(!id||!pw){er.textContent='Saisissez le pseudo et le mot de passe.';return}
   b.disabled=true;er.textContent='';
-  if(!await ensureSb()){b.disabled=false;er.textContent='Connexion impossible. Vérifiez internet puis réessayez.';return}
-  let r;try{r=await sb.auth.signInWithPassword({email:em,password:pw})}catch(e){r={error:{message:(e&&e.message)||'erreur réseau'}}}
+  let em=id;
+  if(id.indexOf('@')<0){
+    try{const q=await sb.rpc('email_for_pseudo',{p:id});em=(q&&q.data)||''}catch(e){em=''}
+    if(!em){b.disabled=false;er.textContent='Pseudo ou mot de passe incorrect.';return}
+  }
+  let r;try{r=await sb.auth.signInWithPassword({email:em,password:pwFor(pw)})}catch(e){r={error:{message:(e&&e.message)||'erreur réseau'}}}
   b.disabled=false;
   if(r.error||!r.data||!r.data.user){const m=(r.error&&r.error.message)||'';
-    er.textContent=/banned/i.test(m)?'Votre accès est suspendu. Contactez l’administrateur.':/invalid login|invalid credentials/i.test(m)?'E-mail ou mot de passe incorrect.':/not confirmed/i.test(m)?'Compte non confirmé. Dans Supabase (Authentication, Users), confirmez ce compte.':'Connexion impossible. Vérifiez internet.'+(m?' Détail : '+m:'');return}
+    er.textContent=/banned/i.test(m)?'Votre accès est suspendu. Contactez l’administrateur.':/invalid login|invalid credentials/i.test(m)?'Pseudo, e-mail ou mot de passe incorrect.':/not confirmed/i.test(m)?'E-mail non confirmé. Dans Supabase (Authentication, Providers, Email), désactivez « Confirm email », puis confirmez ce compte.':'Connexion impossible. Vérifiez internet.'+(m?' Détail : '+m:'');return}
   await start(r.data.user);
+}
+async function signup(){
+  const ps=($('#au-pseudo').value||'').trim(),em=($('#au-email').value||'').trim(),tel=($('#au-tel').value||'').trim(),pw=$('#au-pass').value||'',er=$('#au-err'),b=$('#au-btn');
+  if(!/^[A-Za-z0-9._-]{3,20}$/.test(ps)){er.textContent='Pseudo : 3 à 20 caractères (lettres, chiffres, . _ -).';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='E-mail non valide.';return}
+  if(pw.length<4){er.textContent='Mot de passe : au moins 4 caractères.';return}
+  b.disabled=true;er.textContent='';
+  try{const f=await sb.rpc('pseudo_free',{p:ps});if(f&&f.data===false){b.disabled=false;er.textContent='Ce pseudo est déjà pris.';return}}catch(e){}
+  let r;try{r=await sb.auth.signUp({email:em,password:pwFor(pw),options:{data:{pseudo:ps,tel}}})}catch(e){r={error:{message:(e&&e.message)||'erreur réseau'}}}
+  b.disabled=false;
+  if(r.error){const m=r.error.message||'';er.textContent=/already|registered/i.test(m)?'Cet e-mail est déjà inscrit.':/rate|too many/i.test(m)?'Trop de tentatives. Réessayez plus tard.':'Création impossible. Vérifiez internet.'+(m?' Détail : '+m:'');return}
+  try{if(r.data&&r.data.session)await sb.auth.signOut()}catch(e){}
+  S.amode='login';showAuth('Compte créé. Il sera ouvert après approbation par l’administrateur.',true);
 }
 let started=false;
 async function start(u){
   if(started)return;started=true;
-  try{const st=await sb.rpc('my_status');if(st&&st.data&&st.data.banned){await banLock();return}if(st&&st.data&&st.data.pending){await banLock('Compte en attente d’approbation par l’administrateur.');return}}catch(e){}
+  try{const st=await sb.rpc('my_status');if(st&&st.data&&(st.data.banned||st.data.pending)){await banLock(st.data.banned?'banned':'pending');return}if(st&&st.data)S.myPseudo=st.data.pseudo||''}catch(e){}
   S.uid=u.id;hideAuth();db=sbDb();
-  try{const r=await sb.rpc('is_admin');S.role=r.data===true}catch(e){}
+  try{const r=await sb.rpc('is_admin');S.role=r.data===true;S.admin=S.role}catch(e){}
   if(S.role){loadAdminMsgs();loadUsers()}
   listen('sales','sales');listen('stock','stock');listen('expenses','exp');listen('vendors','vendors');
   if(S.tab==='profil')openChat(S.uid);
   refresh();
-}
-/* Nouvel essai si la librairie Supabase n'a pas été chargée (réseau faible) */
-const SB_LIBS=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2.110.1/dist/umd/supabase.js'];
-function loadLib(src){return new Promise(res=>{
-  const el=document.createElement('script');
-  const end=()=>{clearTimeout(t);res(!!window.supabase)};
-  const t=setTimeout(end,15000);
-  el.onload=end;el.onerror=()=>{el.remove();end()};el.src=src;document.head.appendChild(el);
-})}
-async function ensureSb(){
-  if(sb)return true;
-  for(const u of SB_LIBS){if(window.supabase)break;await loadLib(u)}
-  if(!window.supabase)return false;
-  if(!sb){
-    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-    sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&started)location.reload()});
-  }
-  return true;
 }
 async function boot(){
   paint();
   setTimeout(()=>{if(S.uid&&!S.loaded){S.slow=true;refresh()}},10000);
   const ok=/^https:\/\//.test(SB_URL)&&!/VOTRE/.test(SB_URL)&&!/VOTRE/.test(SB_KEY);
   if(!ok){showAuth('config');return}
-  if(!await ensureSb()){showAuth('Connexion impossible. Vérifiez internet puis touchez « Se connecter ».');return}
+  if(!window.supabase){showAuth('Connexion impossible. Vérifiez internet puis relancez l’application.');return}
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&started)location.reload()});
   let ses=null;try{const g=await sb.auth.getSession();ses=g.data&&g.data.session}catch(e){}
   if(!ses){showAuth();return}
   await start(ses.user);
@@ -795,7 +833,7 @@ function paint(){
   $('#app').innerHTML=
    '<header class="top"><div class="wrap"><div class="brand"><small>MORAMANGA</small><b>Boutik’n Dina</b></div>'+
    '<div class="hbtns"><button type="button" class="pill" data-act="contact" aria-label="Me contacter">'+ICON_MSG+'<span>Me contacter</span></button>'+flagBtn()+'</div></div><span id="neon" aria-hidden="true"></span></header>'+
-   '<div id="net"></div><div id="scroll"><main class="wrap" id="view"></main><footer class="foot wrap">Copyright © Produit Dérivé de Isa-IA<span class="csign">By Mario Eliharidera</span></footer></div>'+
+   '<div id="net"></div><div id="scroll"><main class="wrap" id="view"></main><footer class="foot wrap">Copyright © Produit Dérivé de Isa-IA By Mario Eliharidera</footer></div>'+
    '<nav class="tabbar" aria-label="Sections"><div class="wrap">'+TABS.map(t=>
      '<button data-tab="'+t[0]+'" id="tb-'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg>'+t[1]+(t[0]==='compte'||t[0]==='profil'?'<i class="bdg" id="bd-'+t[0]+'" hidden></i>':'')+'</button>').join('')+'</div></nav>';
   setTab(S.tab);
@@ -815,7 +853,7 @@ function setTab(t){
   if(t==='stock')renderPicker('s');
   if(t==='profil'&&S.uid)openChat(S.uid);
   if(t!=='admin')S.achat=null;
-  if(t==='admin'&&S.admin){paintAdmSub();if(S.asub==='msg'){if(S.achat)openChat(S.achat);renderAdmMsg(true)}if(S.asub==='users')renderAdmUsers(true)}
+  if(t==='admin'&&S.admin){paintAdmSub();if(S.asub==='msg'){if(S.achat)openChat(S.achat);renderAdmMsg(true)}if(S.asub==='staff')renderAdmStaff(true)}
   paintHeader();update();{const sc=$('#scroll');if(sc)sc.scrollTop=0}
 }
 function refresh(){S.me=S.vendors.find(v=>v.id===S.uid)||null;paintHeader();update()}
@@ -831,7 +869,6 @@ function shell(t){
   if(t==='stock')return '<h2>Stock</h2><div class="card"><h3>Nouvel arrivage</h3><div id="pk-s"></div>'+
     '<div class="row2"><div class="field"><label for="s-qty">Quantité reçue</label><input id="s-qty" type="number" inputmode="numeric" min="1" value="1"></div>'+
     '<div class="field"><label for="s-buy">Prix d’achat unitaire (Ar)</label><input id="s-buy" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div></div>'+
-    '<div class="field"><label for="s-sell">Prix de vente unitaire (Ar)</label><input id="s-sell" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div>'+
     '<button class="btn" data-act="arrive">Ajouter au stock</button></div><div class="chips" id="s-chips"></div><div id="s-list"></div>';
   if(t==='dep')return '<h2>Dépenses</h2><div class="card"><div class="seg" id="e-seg"></div>'+
     '<div class="field"><label for="e-label">Libellé</label><input id="e-label" list="e-sugg" autocomplete="off"><datalist id="e-sugg"></datalist></div>'+
@@ -845,13 +882,12 @@ function shell(t){
     '<div class="field"><label for="p-tel">Numéro de téléphone</label><input id="p-tel" type="tel" inputmode="tel" autocomplete="tel"></div>'+
     '<div class="field"><label for="p-pdv">Point de vente</label><input id="p-pdv"></div><button class="btn" data-act="saveprofil">Enregistrer mon profil</button></div>'+
     '<h3>Message privé</h3><div class="card"><div class="msgs" id="chat-list-p"></div><form class="chat-form" data-send="p"><input id="chat-in-p" placeholder="Écrire à l’administrateur" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Envoyer</button></form></div>'+
-    ecoBtn()+'<button class="btn ghost" data-tab="admin"><span>Espace administrateur</span><i class="bdg inl" id="bd-adm" hidden></i></button><button class="btn danger" data-act="logout">Se déconnecter</button>';
+    '<div class="note"><b>Économiseur de données</b> · Activé en permanence<br><small>Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l’application est en arrière-plan.</small></div>'+(S.role?'<button class="btn ghost" data-tab="admin"><span>Espace administrateur</span><i class="bdg inl" id="bd-adm" hidden></i></button>':'')+'<button class="btn danger" data-act="logout">Se déconnecter</button>';
   if(t==='admin'){
-    if(!S.admin)return '<h2>Espace administrateur</h2><div class="card"><div class="field"><label for="a-user">Pseudo</label><input id="a-user" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'+
-      '<div class="field"><label for="a-pass">Mot de passe</label><input id="a-pass" type="password" inputmode="numeric" autocomplete="new-password"></div><div class="err" id="a-err" role="alert"></div><button class="btn" data-act="alogin">Se connecter</button></div>';
-    return '<h2>Espace Dina</h2><div class="subtabs" id="adm-sub"></div>'+
-      '<div id="adm-stats"><div class="tiles" id="adm-kpi"></div><h3>Chiffres par produit</h3><div class="field"><label for="a-day">Journée</label><input id="a-day" type="date" value="'+S.adate+'" max="'+TODAY+'"></div><div id="adm-day"></div><h3>Vendeurs</h3><div id="adm-vendors"></div>'+
-      '<div class="card" id="adm-data"></div></div><div id="adm-msg" hidden></div><div id="adm-users" hidden></div><button class="btn ghost" data-act="alogout" style="margin-top:14px">Quitter l’espace administrateur</button>';
+    if(!S.admin)return '<div class="empty">Accès réservé.</div>';
+    return '<h2>Espace administrateur</h2><div id="adm-sub"></div><div id="adm-home"></div>'+
+      '<div id="adm-stats" hidden><div class="tiles" id="adm-kpi"></div><h3>Chiffres par produit</h3><div class="field"><label for="a-day">Journée</label><input id="a-day" type="date" value="'+S.adate+'" max="'+TODAY+'"></div><div id="adm-day"></div>'+
+      '<div class="card" id="adm-data"></div></div><div id="adm-staff" hidden></div><div id="adm-msg" hidden></div>';
   }
   return '';
 }
@@ -930,8 +966,6 @@ function uSInfo(){
   const el=$('#sinfo');if(!el)return;const p=productOf(PK.v);
   if(!p.valid){el.textContent='Saisissez la marque ou le nom de l’article.';return}
   const s=S.stock.find(x=>x.key===p.key);
-  const pr=$('#v-price');
-  if(pr&&s&&s.sell&&pr.dataset.k!==p.key+s.sell){pr.dataset.k=p.key+s.sell;if(![...pr.options].some(o=>+o.value===s.sell))pr.add(new Option(fmt(s.sell),s.sell));pr.value=s.sell;uVTotal()}
   el.innerHTML=s?'<span class="badge '+(s.qty<=0?'bad':s.qty<=2?'warn':'ok')+'">'+s.qty+' en stock</span><span>Prix d’achat '+ar(s.buy)+'</span>':
     '<span class="badge warn">Hors stock</span><span>Produit absent du stock : le bénéfice ne sera pas calculé.</span>';
 }
@@ -962,28 +996,27 @@ async function sell(){
 function stBadge(q){return q<=0?'<span class="badge bad">Rupture</span>':q<=2?'<span class="badge warn">Bientôt épuisé</span>':'<span class="badge ok">Disponible</span>'}
 function uStock(){
   if(!$('#s-list'))return;
-  const f=[['all','Tous'],['textile','Textile'],['bijou','Bijouterie'],['elec','Électronique'],['autres','Autres']];
+  const f=[['all','Tous'],['textile','Textile'],['bijou','Bijouterie'],['elec','Électronique'],['alerte','Alertes']];
   $('#s-chips').innerHTML=f.map(x=>'<button class="'+(S.sf===x[0]?'on':'')+'" data-act="sfilter" data-v="'+x[0]+'">'+x[1]+'</button>').join('');
   let l=S.stock.slice();
-  if(S.sf!=='all')l=l.filter(s=>s.cat===S.sf);
+  if(S.sf==='alerte')l=l.filter(s=>s.qty<=2);else if(S.sf!=='all')l=l.filter(s=>s.cat===S.sf);
   l.sort((a,b)=>a.cat===b.cat?a.label.localeCompare(b.label,'fr'):a.cat.localeCompare(b.cat));
   $('#s-list').innerHTML=l.length?'<div class="rows">'+l.map(s=>'<button class="rowi" data-act="stockedit" data-id="'+esc(s.id)+'"><span class="t">'+esc(s.label)+'</span><span class="r big">'+s.qty+'</span>'+
-    '<span class="muted small">'+CAT[s.cat].label+' · achat '+ar(s.buy)+(s.sell?' · vente '+ar(s.sell):'')+'</span><span class="r">'+stBadge(s.qty)+'</span></button>').join('')+'</div>':
+    '<span class="muted small">'+CAT[s.cat].label+' · achat '+ar(s.buy)+'</span><span class="r">'+stBadge(s.qty)+'</span></button>').join('')+'</div>':
     '<div class="empty">'+(S.stock.length?'Aucun produit dans ce filtre.':'Le stock est vide. Ajoutez votre premier arrivage ci-dessus.')+'</div>';
 }
 async function arrive(){
   if(busy)return;const p=productOf(PK.s);
   if(!p.valid){toast('Saisissez la marque ou le nom de l’article');return}
-  const qty=Math.round(+$('#s-qty').value||0),buy=Math.round(+$('#s-buy').value||0),sell=Math.round(+$('#s-sell').value||0);
+  const qty=Math.round(+$('#s-qty').value||0),buy=Math.round(+$('#s-buy').value||0);
   if(qty<1){toast('Indiquez la quantité reçue');return}
   if(!buy){toast('Indiquez le prix d’achat');return}
-  if(!sell){toast('Indiquez le prix de vente');return}
   busy=true;
   try{
     const ex=S.stock.find(x=>x.key===p.key);
-    if(ex)await db.collection('stock').doc(ex.id).update({qty:ex.qty+qty,buy,sell,ts:Date.now()});
-    else await db.collection('stock').doc('p'+hash(p.key)).set({cat:p.cat,group:p.group,sub:p.sub,detail:p.detail,key:p.key,label:p.label,qty,buy,sell,ts:Date.now()});
-    $('#s-qty').value=1;$('#s-buy').value='';$('#s-sell').value='';toast('Arrivage ajouté au stock');
+    if(ex)await db.collection('stock').doc(ex.id).update({qty:ex.qty+qty,buy,ts:Date.now()});
+    else await db.collection('stock').doc('p'+hash(p.key)).set({cat:p.cat,group:p.group,sub:p.sub,detail:p.detail,key:p.key,label:p.label,qty,buy,ts:Date.now()});
+    $('#s-qty').value=1;$('#s-buy').value='';toast('Arrivage ajouté au stock');
   }catch(e){toast('Ajout impossible. Réessayez.')}
   busy=false;
 }
@@ -1047,7 +1080,7 @@ function renderMsgs(){
 }
 async function sendMsg(side){
   const inp=$('#chat-in-'+side),t=inp.value.trim();if(!t||!S.chatId)return;inp.value='';
-  try{await db.collection('chats/'+S.chatId+'/msgs').doc().set({from:side==='a'?'admin':'vendor',text:t.slice(0,1000),ts:Date.now(),name:side==='a'?'Dina':myName()})}
+  try{await db.collection('chats/'+S.chatId+'/msgs').doc().set({from:side==='a'?'admin':'vendor',text:t.slice(0,1000),ts:Date.now(),name:side==='a'?(S.myPseudo||'Admin'):myName()})}
   catch(e){inp.value=t;toast('Message non envoyé')}
 }
 async function saveProfil(){
@@ -1083,20 +1116,15 @@ function admDay(){
   el.innerHTML=h;
 }
 function uAdmin(){
-  if(!S.admin||!$('#adm-vendors'))return;
-  admDay();
+  if(!S.admin||!$('#adm-kpi'))return;
   const mk=TODAY.slice(0,7),ms=S.sales.filter(s=>monthOf(s.day)===mk),ts=S.sales.filter(s=>s.day===TODAY);
-  $('#adm-kpi').innerHTML='<div class="tile"><span>Vendeurs</span><b>'+S.vendors.length+'</b></div><div class="tile"><span>Ventes du jour</span><b>'+fmt(sum(ts,s=>s.price*s.qty))+'</b></div><div class="tile"><span>Ventes du mois</span><b>'+fmt(sum(ms,s=>s.price*s.qty))+'</b></div><div class="tile"><span>Bénéfice du mois</span><b>'+fmt(totals(ms,[]).gross)+'</b></div>';
-  $('#adm-vendors').innerHTML=S.vendors.length?S.vendors.map(v=>{
-    const vt=sum(ts.filter(s=>s.vid===v.id),s=>s.price*s.qty),vm=sum(ms.filter(s=>s.vid===v.id),s=>s.price*s.qty),nm=[v.prenom,v.nom].filter(Boolean).join(' ')||'Sans nom';
-    return '<div class="card"><div class="vcard">'+avatar(v)+'<div style="min-width:0"><div class="t">'+esc(nm)+'</div><div class="muted small">'+esc([v.fonction,v.pdv].filter(Boolean).join(' · ')||'Profil incomplet')+'</div><div class="muted small">'+esc(v.tel||'')+'</div></div></div>'+
-      '<div class="sum small" style="margin:10px 0"><span>Aujourd’hui</span><span class="num">'+ar(vt)+'</span><span>Ce mois</span><span class="num">'+ar(vm)+'</span></div>'+
-      '<button class="btn ghost" data-act="chatwith" data-id="'+esc(v.id)+'" data-name="'+esc(nm)+'">Envoyer un message</button></div>'}).join(''):
-    '<div class="empty">Aucun vendeur n’a encore rempli son profil.</div>';
-  const exn=S.sales.filter(x=>x.ex).length+S.stock.filter(x=>x.ex).length+S.exp.filter(x=>x.ex).length;
-  $('#adm-data').innerHTML='<h3>Données</h3><p class="muted small" style="margin:0 0 10px">Créez les comptes des vendeurs dans Supabase (Authentication, Users).</p>'+
-    (exn?'<button class="btn danger" data-act="clearex">Supprimer les données d’exemple ('+exn+')</button>':'<span class="badge ok">Aucune donnée d’exemple</span>');
-  paintAdmSub();if(S.asub==='msg')renderAdmMsg();if(S.asub==='users')renderAdmUsers();
+  if(S.asub==='stats'){admDay();
+    $('#adm-kpi').innerHTML='<div class="tile"><span>Ventes du jour</span><b>'+fmt(sum(ts,s=>s.price*s.qty))+'</b></div><div class="tile"><span>Ventes du mois</span><b>'+fmt(sum(ms,s=>s.price*s.qty))+'</b></div><div class="tile"><span>Bénéfice du mois</span><b>'+fmt(totals(ms,[]).gross)+'</b></div>';
+    const exn=S.sales.filter(x=>x.ex).length+S.stock.filter(x=>x.ex).length+S.exp.filter(x=>x.ex).length;
+    $('#adm-data').innerHTML='<h3>Données</h3>'+(exn?'<button class="btn danger" data-act="clearex">Supprimer les données d’exemple ('+exn+')</button>':'<span class="badge ok">Aucune donnée d’exemple</span>')}
+  if(S.asub==='staff')renderAdmStaff();
+  if(S.asub==='msg'){renderAdmMsg();updMsum()}
+  if(S.asub==='home')paintAdmSub();
 }
 async function clearEx(){
   if(busy)return;busy=true;
@@ -1151,17 +1179,16 @@ async function act(a,t){
    case 'saledel':if(confirmBtn(t,'Confirmer l’annulation')){const s=S.sales.find(x=>x.id===S.sheet.id);
      try{await db.collection('sales').doc(S.sheet.id).delete();const st=s&&S.stock.find(x=>x.key===s.key);if(st)await db.collection('stock').doc(st.id).update({qty:st.qty+s.qty});closeSheet();toast('Vente annulée, stock rétabli')}catch(e){toast('Annulation impossible')}}break;
    case 'saveprofil':saveProfil();break;
-   case 'alogin':{const u=$('#a-user').value.trim().toLowerCase(),p=$('#a-pass').value;
-     if((u==='dina'&&p==='2601')||(u==='lalie'&&p==='8102')){if(S.role){S.admin=true;setTab('admin')}else $('#a-err').textContent='Ce compte n’a pas le rôle administrateur. Voir le fichier SQL.'}else $('#a-err').textContent='Pseudo ou mot de passe incorrect.';break}
-   case 'alogout':S.admin=false;S.achat=null;S.asub='stats';setTab('profil');break;
+   case 'uapprove':approveUser(id);break;
+   case 'upass':passSheet(id);break;
+   case 'psave2':savePass(id);break;
+   case 'amode':S.amode=t.dataset.v;showAuth();break;
+   case 'alogout':S.achat=null;S.asub='home';setTab('profil');break;
    case 'chatwith':if(S.achat===id&&S.asub==='msg')closeAchat();else openAchat(id);break;
    case 'chatclose':closeAchat();break;
    case 'asub':setAsub(t.dataset.v);break;
    case 'uload':S.users=null;renderAdmUsers(true);break;
    case 'uban':banUser(t);break;
-   case 'uok':approveUser(id);break;
-   case 'upass':passSheet(id);break;
-   case 'pwsave':savePass(id);break;
    case 'upseudo':pseudoSheet(id);break;
    case 'psave':savePseudo(id);break;
   }
@@ -1191,7 +1218,6 @@ document.addEventListener('input',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='auth-form'){e.preventDefault();login();return}const s=e.target.dataset&&e.target.dataset.send;if(s){e.preventDefault();sendMsg(s)}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();
-  if(e.key==='Enter'&&e.target.id==='a-pass')act('alogin',e.target);
 });
 function dayCheck(){const t=dayKey(new Date());if(t!==TODAY){TODAY=t;if(!S.cdayManual)S.cday=t;if(!S.adateManual)S.adate=t;if(!S.hmanual){S.hsel=t;S.hy=+t.slice(0,4);S.hm=+t.slice(5,7)-1}S.cy=+t.slice(0,4);S.cm=+t.slice(5,7)-1;const c=$('#c-day');if(c){c.max=t;if(!S.cdayManual)c.value=t}const a=$('#a-day');if(a){a.max=t;if(!S.adateManual)a.value=t}update()}}
 setInterval(dayCheck,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});
