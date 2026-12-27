@@ -248,6 +248,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .acc>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-3px 4px 0 6px;transition:transform .2s;flex:none}
 .acc[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .acc .rows{padding:0 10px 10px}
+.acc-b{padding:0 14px 14px}
 /* ---------- Version ordinateur (écrans larges) : la version téléphone ne change pas ---------- */
 @media (min-width:900px){
   #app{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top top" "net net" "nav scroll"}
@@ -369,7 +370,7 @@ const DICT={
 'Me contacter':'Mifandraisa amiko','Contact':'Fifandraisana','Téléphone':'Telefaona','Copier':'Adikao','Copié':'Voadika','Langue':'Fiteny',
 'Je suis le créateur de cette application. Je peux vous créer le logo, un site pour les ventes, ou des applications de suivi.':'Izaho no mpamorona ity application ity. Afaka manamboatra logo, tranonkala ho an\'ny varotra, na application fanaraha-maso ho anao aho.',
 'Je peux vous créer :':'Afaka manamboatra ho anao aho:','Un logo':'Logo','Un site pour les ventes':'Tranonkala ho an\'ny varotra','Des applications de suivi':'Application fanaraha-maso',
-'Année précédente':'Taona teo aloha','Année suivante':'Taona manaraka','Nouvel article':'Entana vaovao','Réception de stock':'Fandraisana entana','Créer l’article':'Mamoròna ny entana','Article créé':'Voamboatra ny entana','Fermer la journée':'Hamarana ny andro','Valider la fermeture':'Hamafiso ny famaranana','Journée fermée':'Nikatona ny andro','Journées fermées':'Andro nikatona','Net à remettre':'Vola hatolotra','Nommer superviseur':'Hanendry mpiandraikitra','Retirer superviseur':'Hanala ny mpiandraikitra','Superviseur':'Mpiandraikitra','Mettre à jour la fermeture':'Hanavao ny famaranana','Produits à vendre':'Entana amidy','Prix de vente de référence, par catégorie.':'Vidiny amidy fanoharana, isaky ny sokajy.','Prix de vente (Ar) · référence':'Vidiny amidy (Ar) · fanoharana','Aucun produit.':'Tsy misy entana.','Seul l’administrateur peut ajouter un nouveau produit':'Ny mpitantana ihany no afaka mampiditra entana vaovao','Mois précédent':'Volana teo aloha','Mois suivant':'Volana manaraka','À venir':'Ho avy','Supprimer ce message ?':'Fafana ve ity hafatra ity?','Supprimer':'Fafao','Message supprimé':'Voafafa ny hafatra','Suppression impossible':'Tsy azo fafana','Vous pouvez supprimer seulement vos messages':'Ny hafatrao ihany no azonao fafana','Message':'Hafatra','Moins':'Ahena','Moins 500':'Ahena 500','Plus':'Ampitomboina','Plus 500':'Ampitomboina 500','Vendeuse, caissier…':'Mpivarotra, mpitam-bola…','Écrire à l\'administrateur':'Soraty ho an\'ny mpitantana','Votre message':'Ny hafatrao','Pseudo :':'Solonanarana :','Chiffres':'Isa','Comptes':'Kaonty','Actualiser':'Havaozina','Bannir':'Sakano','Rétablir':'Averina','Banni':'Voasakana','Actif':'Mavitrika','Admin':'Mpitantana','Libre':'Malalaka','Jamais connecté':'Mbola tsy niditra','Aucun compte.':'Tsy misy kaonty.','Compte banni':'Voasakana ny kaonty','Compte rétabli':'Naverina ny kaonty','Confirmer le bannissement':'Hamafiso ny fisakanana','Action impossible':'Tsy azo atao','Fermer le message':'Akatona ny hafatra','Économiseur de données':'Mpitahiry angona','Activé en permanence':'Mandeha mandrakariva','Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l\'application est en arrière-plan.':'Mamaky indray mandeha rehefa manomboka, avy eo ny vaovao ihany. Tsy mivaingana rehefa any aoriana ny application.','Chargement des données…':'Mampiditra angona…','Votre accès est suspendu. Contactez l\'administrateur.':'Voasakana ny fidiranao. Mifandraisa amin\'ny mpitantana.','Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).':'Tsy hita ny lisitra. Alefaso ny rakitra supabase-update.sql ao amin\'ny Supabase (SQL Editor).','Enregistrement impossible':'Tsy voatahiry','Personnel':'Mpiasa','Retour':'Hiverina','Ventes, bénéfices et dépenses par jour':'Varotra, tombony ary fandaniana isan\'andro','Discussions avec le personnel':'Resaka amin\'ny mpiasa','En attente':'Miandry','En attente d\'approbation':'Miandry ny fankatoavana','Approuver':'Ankatoavina','Refuser':'Laozina','Confirmer le refus':'Hamafiso ny fandavana','Compte approuvé':'Nankatoavina ny kaonty','Modifier':'Ovaina','•••• (chiffré, non lisible)':'•••• (voafafina, tsy azo vakiana)','Administrateurs':'Mpitantana','Ventes aujourd\'hui':'Varotra anio','Bénéfice aujourd\'hui':'Tombony anio','Dernière vente':'Varotra farany','Résumé de la vente journalière':'Famintinana ny varotra isan\'andro','Aucun personnel pour le moment.':'Tsy mbola misy mpiasa.','Créer un compte':'Hamorona kaonty','Créer mon compte':'Amorony ny kaontiko','Pseudo ou e-mail':'Solonanarana na mailaka','Votre compte sera ouvert après approbation par l\'administrateur.':'Hosokafana ny kaontinao rehefa nankatoavin\'ny mpitantana.','Compte créé. Il sera ouvert après approbation par l\'administrateur.':'Voaforona ny kaonty. Hosokafana rehefa nankatoavin\'ny mpitantana.','Votre compte est en attente d\'approbation par l\'administrateur.':'Miandry ny fankatoavan\'ny mpitantana ny kaontinao.','Accès réservé.':'Voafetra ny fidirana.','Nouveau mot de passe':'Tenimiafina vaovao','Au moins 4 caractères.':'Farafaharatsiny 4 tarehintsoratra.','Mot de passe modifié':'Voaova ny tenimiafina','Pseudo : 3 à 20 caractères (lettres, chiffres, . _ -).':'Solonanarana: 3 hatramin\'ny 20 tarehintsoratra (litera, isa, . _ -).','Ce pseudo est déjà pris.':'Efa nisy naka io solonanarana io.','Cet e-mail est déjà inscrit.':'Efa voasoratra io mailaka io.','E-mail non valide.':'Tsy mety ny mailaka.','Mot de passe : au moins 4 caractères.':'Tenimiafina: farafaharatsiny 4 tarehintsoratra.','Saisissez le pseudo et le mot de passe.':'Ampidiro ny solonanarana sy ny tenimiafina.','Pseudo, e-mail ou mot de passe incorrect.':'Diso ny solonanarana, mailaka na tenimiafina.','Trop de tentatives. Réessayez plus tard.':'Be loatra ny fanandramana. Andramo any aoriana.','Création impossible. Vérifiez internet.':'Tsy azo noforonina. Jereo ny aterineto.','Modifier le pseudo':'Ovay ny solonanarana','Mot de passe : ':'Tenimiafina : ','Appeler':'Antso','Écrire sur WhatsApp':'Soraty amin\'ny WhatsApp','Ouvrir Facebook':'Sokafy ny Facebook','Section':'Fizarana','Sections':'Fizarana'
+'Année précédente':'Taona teo aloha','Année suivante':'Taona manaraka','Importer un fichier':'Hampiditra rakitra','Télécharger le modèle Excel':'Alaivo ny modely Excel','Aucune ligne trouvée dans le fichier':'Tsy nisy andalana hita ao amin’ny rakitra','Fichier trop long : 300 lignes maximum':'Lava loatra ny rakitra : andalana 300 farafaharatsiny','Lecture du fichier…':'Famakiana ny rakitra…','Ventes d’aujourd’hui':'Varotra androany','Ventes du mois':'Varotra amin’ny volana','Aucune alerte':'Tsy misy fampitandremana','Prix non fixé':'Tsy mbola voafaritra ny vidiny','Rechercher un article':'Hikaroka entana','Prix de référence':'Vidiny fanoharana','Aucun article trouvé.':'Tsy hita ny entana','Quantités en stock':'Isan’ny entana','Autre':'Hafa','Autres':'Hafa','Total général':'Totalin’ny rehetra','Total général (ventes − dépenses)':'Totalin’ny rehetra (varotra − fandaniana)','Modifier l’article':'Hanova ny entana','Nouvel article':'Entana vaovao','Réception de stock':'Fandraisana entana','Créer l’article':'Mamoròna ny entana','Article créé':'Voamboatra ny entana','Fermer la journée':'Hamarana ny andro','Valider la fermeture':'Hamafiso ny famaranana','Journée fermée':'Nikatona ny andro','Journées fermées':'Andro nikatona','Net à remettre':'Vola hatolotra','Nommer superviseur':'Hanendry mpiandraikitra','Retirer superviseur':'Hanala ny mpiandraikitra','Superviseur':'Mpiandraikitra','Mettre à jour la fermeture':'Hanavao ny famaranana','Produits à vendre':'Entana amidy','Prix de vente de référence, par catégorie.':'Vidiny amidy fanoharana, isaky ny sokajy.','Prix de vente (Ar) · référence':'Vidiny amidy (Ar) · fanoharana','Aucun produit.':'Tsy misy entana.','Seul l’administrateur peut ajouter un nouveau produit':'Ny mpitantana ihany no afaka mampiditra entana vaovao','Mois précédent':'Volana teo aloha','Mois suivant':'Volana manaraka','À venir':'Ho avy','Supprimer ce message ?':'Fafana ve ity hafatra ity?','Supprimer':'Fafao','Message supprimé':'Voafafa ny hafatra','Suppression impossible':'Tsy azo fafana','Vous pouvez supprimer seulement vos messages':'Ny hafatrao ihany no azonao fafana','Message':'Hafatra','Moins':'Ahena','Moins 500':'Ahena 500','Plus':'Ampitomboina','Plus 500':'Ampitomboina 500','Vendeuse, caissier…':'Mpivarotra, mpitam-bola…','Écrire à l\'administrateur':'Soraty ho an\'ny mpitantana','Votre message':'Ny hafatrao','Pseudo :':'Solonanarana :','Chiffres':'Isa','Comptes':'Kaonty','Actualiser':'Havaozina','Bannir':'Sakano','Rétablir':'Averina','Banni':'Voasakana','Actif':'Mavitrika','Admin':'Mpitantana','Libre':'Malalaka','Jamais connecté':'Mbola tsy niditra','Aucun compte.':'Tsy misy kaonty.','Compte banni':'Voasakana ny kaonty','Compte rétabli':'Naverina ny kaonty','Confirmer le bannissement':'Hamafiso ny fisakanana','Action impossible':'Tsy azo atao','Fermer le message':'Akatona ny hafatra','Économiseur de données':'Mpitahiry angona','Activé en permanence':'Mandeha mandrakariva','Une seule lecture au démarrage, puis seulement les nouveautés. Aucune actualisation quand l\'application est en arrière-plan.':'Mamaky indray mandeha rehefa manomboka, avy eo ny vaovao ihany. Tsy mivaingana rehefa any aoriana ny application.','Chargement des données…':'Mampiditra angona…','Votre accès est suspendu. Contactez l\'administrateur.':'Voasakana ny fidiranao. Mifandraisa amin\'ny mpitantana.','Liste indisponible. Lancez le fichier supabase-update.sql dans Supabase (SQL Editor).':'Tsy hita ny lisitra. Alefaso ny rakitra supabase-update.sql ao amin\'ny Supabase (SQL Editor).','Enregistrement impossible':'Tsy voatahiry','Personnel':'Mpiasa','Retour':'Hiverina','Ventes, bénéfices et dépenses par jour':'Varotra, tombony ary fandaniana isan\'andro','Discussions avec le personnel':'Resaka amin\'ny mpiasa','En attente':'Miandry','En attente d\'approbation':'Miandry ny fankatoavana','Approuver':'Ankatoavina','Refuser':'Laozina','Confirmer le refus':'Hamafiso ny fandavana','Compte approuvé':'Nankatoavina ny kaonty','Modifier':'Ovaina','•••• (chiffré, non lisible)':'•••• (voafafina, tsy azo vakiana)','Administrateurs':'Mpitantana','Ventes aujourd\'hui':'Varotra anio','Bénéfice aujourd\'hui':'Tombony anio','Dernière vente':'Varotra farany','Résumé de la vente journalière':'Famintinana ny varotra isan\'andro','Aucun personnel pour le moment.':'Tsy mbola misy mpiasa.','Créer un compte':'Hamorona kaonty','Créer mon compte':'Amorony ny kaontiko','Pseudo ou e-mail':'Solonanarana na mailaka','Votre compte sera ouvert après approbation par l\'administrateur.':'Hosokafana ny kaontinao rehefa nankatoavin\'ny mpitantana.','Compte créé. Il sera ouvert après approbation par l\'administrateur.':'Voaforona ny kaonty. Hosokafana rehefa nankatoavin\'ny mpitantana.','Votre compte est en attente d\'approbation par l\'administrateur.':'Miandry ny fankatoavan\'ny mpitantana ny kaontinao.','Accès réservé.':'Voafetra ny fidirana.','Nouveau mot de passe':'Tenimiafina vaovao','Au moins 4 caractères.':'Farafaharatsiny 4 tarehintsoratra.','Mot de passe modifié':'Voaova ny tenimiafina','Pseudo : 3 à 20 caractères (lettres, chiffres, . _ -).':'Solonanarana: 3 hatramin\'ny 20 tarehintsoratra (litera, isa, . _ -).','Ce pseudo est déjà pris.':'Efa nisy naka io solonanarana io.','Cet e-mail est déjà inscrit.':'Efa voasoratra io mailaka io.','E-mail non valide.':'Tsy mety ny mailaka.','Mot de passe : au moins 4 caractères.':'Tenimiafina: farafaharatsiny 4 tarehintsoratra.','Saisissez le pseudo et le mot de passe.':'Ampidiro ny solonanarana sy ny tenimiafina.','Pseudo, e-mail ou mot de passe incorrect.':'Diso ny solonanarana, mailaka na tenimiafina.','Trop de tentatives. Réessayez plus tard.':'Be loatra ny fanandramana. Andramo any aoriana.','Création impossible. Vérifiez internet.':'Tsy azo noforonina. Jereo ny aterineto.','Modifier le pseudo':'Ovay ny solonanarana','Mot de passe : ':'Tenimiafina : ','Appeler':'Antso','Écrire sur WhatsApp':'Soraty amin\'ny WhatsApp','Ouvrir Facebook':'Sokafy ny Facebook','Section':'Fizarana','Sections':'Fizarana'
 };
 const DK={};Object.keys(DICT).forEach(k=>{DK[k.replace(/’/g,"'")]=DICT[k]});
 const RULES=[
@@ -474,13 +475,15 @@ const CAT={
   {id:'art-h',label:'Article · Homme',text:true},
   {id:'art-f',label:'Article · Femme',text:true},
   {id:'lunettes',label:'Lunettes de soleil',subs:[]},
-  {id:'chauss',label:'Chaussures',subs:['Sandales','Kappa','Kiraro']},
-  {id:'sacs',label:'Sacs',subs:['Poketra','Bandoulière','Sac à main','Pochette','Cartable']}]},
+  {id:'chauss',label:'Chaussures',subs:['Sandales','Kappa','Kiraro','Autres']},
+  {id:'sacs',label:'Sacs',subs:['Poketra','Bandoulière','Sac à main','Pochette','Cartable','Autres']}]},
  bijou:{label:'Bijouterie',color:'var(--gold)',groups:[
-  {id:'kavina',label:'Kavina',brand:true},{id:'peratra',label:'Peratra',brand:true},{id:'collier',label:'Collier',brand:true},{id:'art-b',label:'Article · Bijouterie',text:true}]},
+  {id:'kavina',label:'Kavina',brand:true},{id:'peratra',label:'Peratra',brand:true},{id:'collier',label:'Collier',brand:true},{id:'art-b',label:'Article · Bijouterie',text:true,free:true}]},
  elec:{label:'Électronique',color:'var(--violet)',groups:[
-  {id:'son',label:'Son',subs:['Écouteur','Speaker','Casque']},
-  {id:'image',label:'Image',subs:['Écran','Projecteur','Autre']},{id:'art-e',label:'Article · Électronique',text:true}]}
+  {id:'son',label:'Son',subs:['Écouteur','Speaker','Casque','Autre']},
+  {id:'image',label:'Image',subs:['Écran','Projecteur','Autre']},{id:'art-e',label:'Article · Électronique',text:true,free:true}]},
+ autre:{label:'Autre',color:'var(--ok)',groups:[
+  {id:'art-o',label:'Article · Autre',text:true,free:true}]}
 };
 const grp=st=>CAT[st.cat].groups.find(g=>g.id===st.group);
 const PK={v:{cat:'textile',group:'bas-h',sub:'Pantalon',marque:'',kara:'',text:''},
@@ -491,7 +494,7 @@ function productOf(st){
   else if(g.text||/^autre/i.test(sub))detail=st.text.trim();
   const valid=!(g.text||g.brand)||!!detail;
   return {cat:st.cat,group:g.id,sub,detail,valid,key:[st.cat,g.id,norm(sub),norm(detail)].join('|'),
-    label:g.label+(sub?' › '+sub:'')+(detail?' · '+detail:'')};
+    label:(g.free&&detail)?detail:g.label+(sub?' › '+sub:'')+(detail?' · '+detail:'')};
 }
 function pickerHTML(id){
   const st=PK[id],c=CAT[st.cat],g=grp(st);let h='<div class="seg">';
@@ -891,6 +894,7 @@ function setTab(t){
   const nb=$('#neon');if(nb){nb.classList.remove('go');void nb.offsetWidth;nb.classList.add('go')}
   if(t==='vente'){renderPicker('v');$('#v-price').innerHTML=priceOpts(10000)}
   if(t==='stock')renderPicker('s');
+  if(t==='vente')impPrev();
   if(t==='profil'&&S.uid)openChat(S.uid);
   if(t!=='admin')S.achat=null;
   if(t==='admin'&&S.admin){paintAdmSub();if(S.asub==='msg'){if(S.achat)openChat(S.achat);renderAdmMsg(true)}if(S.asub==='staff')renderAdmStaff(true)}
@@ -905,19 +909,23 @@ function shell(t){
     '<div class="row2 stk"><div class="field"><label for="v-qty">Quantité</label><div class="step"><button class="ic" type="button" data-act="qm" aria-label="Moins">−</button><input id="v-qty" type="number" inputmode="numeric" min="1" max="99" value="1"><button class="ic" type="button" data-act="qp" aria-label="Plus">+</button></div></div>'+
     '<div class="field"><label for="v-price">Prix unitaire (Ar)</label><div class="step"><button class="ic" type="button" data-act="pm" aria-label="Moins 500">−</button><select id="v-price"></select><button class="ic" type="button" data-act="pp" aria-label="Plus 500">+</button></div></div></div>'+
     '<div class="total"><span>Total de la vente</span><b id="v-total"></b></div><button class="btn" data-act="sell" id="v-btn">Enregistrer la vente</button></div>'+
+    '<details class="acc" data-k="vt-imp"'+(S.acc['vt-imp']?' open':'')+'><summary><span>Importer un fichier</span><span class="muted small">Excel · Word</span></summary><div class="acc-b">'+
+    '<p class="muted small" style="margin:0 0 10px">Colonnes : Date, Article, Quantité, Prix unitaire (Word : un tableau avec les mêmes colonnes). La date est facultative : sans date, la ligne compte pour aujourd’hui. Un article inconnu est classé dans « Autre ».</p>'+
+    '<div class="field"><input id="imp-file" type="file" accept=".xlsx,.xls,.csv,.docx"></div><button type="button" class="btn ghost" data-act="imptpl">Télécharger le modèle Excel</button><div id="imp-prev"></div></div></details>'+
     '<h3>Ventes du jour</h3><div id="v-list"></div>';
   if(t==='stock')return '<h2>Stock</h2>'+
-    (S.admin?'<div class="card"><h3>Nouvel article</h3><p class="muted small" style="margin:-4px 0 10px">Créez un article avec ses prix. Pour un article libre, choisissez le rayon « Article ».</p><div id="pk-s"></div>'+
+    (S.admin?'<details class="acc" data-k="ad-new"'+(S.acc['ad-new']?' open':'')+'><summary><span>Nouvel article</span><span class="muted small">admin</span></summary><div class="acc-b"><p class="muted small" style="margin:-4px 0 10px">Créez un article avec ses prix. Pour un article libre, choisissez le rayon « Article ».</p><div id="pk-s"></div>'+
     '<div class="row2"><div class="field"><label for="s-buy">Prix d’achat unitaire (Ar)</label><input id="s-buy" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div>'+
     '<div class="field"><label for="s-sell">Prix de vente (Ar) · référence</label><input id="s-sell" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div></div>'+
     '<div class="field"><label for="s-qty">Quantité en stock (facultatif)</label><input id="s-qty" type="number" inputmode="numeric" min="0" value="0"></div>'+
-    '<button class="btn" data-act="arrive">Créer l’article</button></div>':'')+
-    ((S.admin||S.sup)?'<div class="card"><h3>Réception de stock</h3><div class="field"><label for="r-prod">Article</label><select id="r-prod"></select></div>'+
+    '<button class="btn" data-act="arrive">Créer l’article</button></div></details>':'')+
+    ((S.admin||S.sup)?'<details class="acc" data-k="ad-recv"'+(S.acc['ad-recv']?' open':'')+'><summary><span>Réception de stock</span><span class="muted small">admin · superviseur</span></summary><div class="acc-b"><div class="field"><label for="r-prod">Article</label><select id="r-prod"></select></div>'+
     '<div class="row2"><div class="field"><label for="r-qty">Quantité reçue</label><input id="r-qty" type="number" inputmode="numeric" min="1" value="1"></div>'+
     '<div class="field"><label for="r-buy">Prix d’achat unitaire (Ar)</label><input id="r-buy" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div></div>'+
-    '<button class="btn" data-act="receive">Ajouter au stock</button></div>':'')+
-    '<div class="chips" id="s-chips"></div><div id="s-list"></div>'+
-    '<h3>Produits à vendre</h3><p class="muted small" style="margin:-2px 0 8px">Prix de vente de référence, par catégorie.</p><div id="s-ref"></div>';
+    '<button class="btn" data-act="receive">Ajouter au stock</button></div></details>':'')+
+    '<h3>Produits à vendre</h3><p class="muted small" style="margin:-2px 0 8px">Prix de vente de référence, par catégorie.</p>'+
+    '<div class="field"><input id="s-q" type="search" placeholder="Rechercher un article" autocomplete="off"></div><div id="s-ref"></div>'+
+    '<h3>Quantités en stock</h3><div class="chips" id="s-chips"></div><div id="s-list"></div>';
   if(t==='dep')return '<h2>Dépenses</h2><div class="card"><div class="seg" id="e-seg"></div>'+
     '<div class="field"><label for="e-label">Libellé</label><input id="e-label" list="e-sugg" autocomplete="off"><datalist id="e-sugg"></datalist></div>'+
     '<div class="field"><label for="e-amt">Montant (Ar)</label><input id="e-amt" type="number" inputmode="numeric" min="0" step="500" placeholder="0"></div>'+
@@ -993,19 +1001,21 @@ function uHome(){
   const ex=S.sales.some(x=>x.ex)||S.stock.some(x=>x.ex)||S.exp.some(x=>x.ex);
   if(ex)h+='<div class="note"><span>Les chiffres affichés sont des exemples.</span><button class="btn ghost" style="width:auto;min-height:36px;padding:0 14px;font-size:14px" data-act="clearex">Supprimer les exemples</button></div>';
   h+=calHTML()+'<div class="tiles">'+(S.admin?'<div class="tile net"><span>Bénéfice net '+(isT?'du jour':'du '+dsh)+' (Ar)</span><b>'+fmt(T.net)+'</b></div>':'')+
-     '<div class="tile"><span>Ventes (Ar)</span><b>'+fmt(T.rev)+'</b></div><div class="tile"><span>Articles vendus</span><b>'+fmt(T.qty)+'</b></div><div class="tile"><span>Dépenses (Ar)</span><b>'+fmt(T.dep)+'</b></div></div>'+movesHTML(sel);
+     '<div class="tile"><span>Ventes (Ar)</span><b>'+fmt(T.rev)+'</b></div><div class="tile"><span>Articles vendus</span><b>'+fmt(T.qty)+'</b></div><div class="tile"><span>Dépenses (Ar)</span><b>'+fmt(T.dep)+'</b></div></div>'+'';
+  const mv=movesHTML(sel).replace(/^<div class="card"><h3>.*?<\/h3>/,'').replace(/<\/div>$/,'');
+  h+=accHTML('hm-today',isT?'Ventes d’aujourd’hui':'Ventes du '+dsh,ar(T.rev),'<div class="acc-b">'+mv+'</div>',false,true);
   const cats=Object.keys(CAT).map(k=>({k,v:sum(ts.filter(s=>s.cat===k),s=>s.price*s.qty)})),mx=Math.max.apply(null,cats.map(c=>c.v).concat([1]));
-  h+='<div class="card"><h3>Ventes par catégorie · '+(isT?'aujourd’hui':dsh)+'</h3>'+cats.map(c=>'<div class="catrow"><span style="font-weight:700">'+CAT[c.k].label+'</span><span class="num">'+ar(c.v)+'</span><div class="bar"><i style="width:'+(c.v/mx*100)+'%;background:'+CAT[c.k].color+'"></i></div></div>').join('')+'</div>';
+  h+=accHTML('hm-cat','Ventes par catégorie · '+(isT?'aujourd’hui':dsh),ar(T.rev),'<div class="acc-b">'+cats.map(c=>'<div class="catrow"><span style="font-weight:700">'+CAT[c.k].label+'</span><span class="num">'+ar(c.v)+'</span><div class="bar"><i style="width:'+(c.v/mx*100)+'%;background:'+CAT[c.k].color+'"></i></div></div>').join('')+'</div>',false,false);
   const low=S.stock.filter(s=>s.qty<=2).sort((a,b)=>a.qty-b.qty).slice(0,6);
-  h+='<div class="card"><h3>Stock à surveiller</h3>'+(low.length?low.map(s=>'<div class="catrow" style="grid-template-columns:1fr auto"><span style="overflow-wrap:anywhere">'+esc(s.label)+'</span><span class="badge '+(s.qty<=0?'bad':'warn')+'">'+(s.qty<=0?'Rupture':'Reste '+s.qty)+'</span></div>').join(''):
-    '<div class="empty" style="padding:6px">Aucun produit en rupture ou presque.</div>')+'</div>';
+  h+=accHTML('hm-low','Stock à surveiller',low.length?low.length+' alerte'+(low.length>1?'s':''):'Aucune alerte','<div class="acc-b">'+(low.length?low.map(s=>'<div class="catrow" style="grid-template-columns:1fr auto"><span style="overflow-wrap:anywhere">'+esc(s.label)+'</span><span class="badge '+(s.qty<=0?'bad':'warn')+'">'+(s.qty<=0?'Rupture':'Reste '+s.qty)+'</span></div>').join(''):
+    '<div class="empty" style="padding:6px">Aucun produit en rupture ou presque.</div>')+'</div>',false,false);
   const yr=S.cy,tot=MONTHS.map((_,i)=>sum(S.sales.filter(s=>monthOf(s.day)===yr+'-'+pad(i+1)),s=>s.price*s.qty));
   const mk=yr+'-'+pad(S.cm+1),ms=S.sales.filter(s=>monthOf(s.day)===mk),me=S.exp.filter(e=>monthOf(e.day)===mk),M=totals(ms,me);
   const cur=mk===TODAY.slice(0,7),fut=mk>TODAY.slice(0,7),lastDay=new Date(p.y,p.m+1,0).getDate()===p.d;
-  h+='<div class="card"><div class="yr"><button class="ic" data-act="mprev" aria-label="Mois précédent">‹</button><b>Ventes mensuelles '+yr+'</b><button class="ic" data-act="mnext" aria-label="Mois suivant">›</button></div>'+
+  h+=accHTML('hm-month','Ventes du mois',ar(M.rev),'<div class="acc-b"><div class="yr"><button class="ic" data-act="mprev" aria-label="Mois précédent">‹</button><b>Ventes mensuelles '+yr+'</b><button class="ic" data-act="mnext" aria-label="Mois suivant">›</button></div>'+
      '<div id="chart">'+chartHTML(tot,S.cm,yr)+'</div>'+
      '<div class="mdet"><b style="text-transform:capitalize">'+MONTHS[S.cm]+' '+yr+'</b><span class="badge '+(cur?(lastDay?'ok':''):(fut?'':'ok'))+'">'+(cur?(lastDay?'Fin de mois':'En cours'):(fut?'À venir':'Clôturé'))+'</span>'+
-     '<span class="muted">Total vente mensuel</span><span class="num">'+ar(M.rev)+'</span>'+(S.admin?'<span class="muted">Total bénéfice mensuel</span><span class="num" style="color:var(--ok)">'+ar(M.gross)+'</span>':'')+'<span class="muted">Dépenses du mois</span><span class="num">− '+ar(M.dep)+'</span>'+(S.admin?'<span class="muted">Bénéfice net après dépenses</span><span class="num" style="color:var(--accent)">'+ar(M.net)+'</span>':'')+'</div></div>';
+     '<span class="muted">Total vente mensuel</span><span class="num">'+ar(M.rev)+'</span>'+(S.admin?'<span class="muted">Total bénéfice mensuel</span><span class="num" style="color:var(--ok)">'+ar(M.gross)+'</span>':'')+'<span class="muted">Dépenses du mois</span><span class="num">− '+ar(M.dep)+'</span>'+(S.admin?'<span class="muted">Bénéfice net après dépenses</span><span class="num" style="color:var(--accent)">'+ar(M.net)+'</span>':'')+'</div></div>',false,false);
   el.innerHTML=h;
 }
 
@@ -1014,7 +1024,7 @@ function uSInfo(){
   const el=$('#sinfo');if(!el)return;const p=productOf(PK.v);
   if(!p.valid){el.textContent='Saisissez la marque ou le nom de l’article.';return}
   const s=S.stock.find(x=>x.key===p.key);
-  el.innerHTML=s?'<span class="badge '+(s.qty<=0?'bad':s.qty<=2?'warn':'ok')+'">'+s.qty+' en stock</span>'+((S.admin||S.sup)?'<span>Prix d’achat '+ar(s.buy)+'</span>':''):
+  el.innerHTML=s?'<span class="badge '+(s.qty<=0?'bad':s.qty<=2?'warn':'ok')+'">'+s.qty+' en stock</span>'+refSpan(s)+((S.admin||S.sup)?'<span>Prix d’achat '+ar(s.buy)+'</span>':''):
     '<span class="badge warn">Hors stock</span><span>Produit absent du stock : le bénéfice ne sera pas calculé.</span>';
 }
 function uVTotal(){const q=Math.max(1,+$('#v-qty').value||1),p=+$('#v-price').value||0;$('#v-total').textContent=ar(q*p)}
@@ -1042,38 +1052,43 @@ async function sell(){
 
 /* ---------- Stock ---------- */
 function stBadge(q){return q<=0?'<span class="badge bad">Rupture</span>':q<=2?'<span class="badge warn">Bientôt épuisé</span>':'<span class="badge ok">Disponible</span>'}
-function accHTML(k,title,info,body){return '<details class="acc" data-k="'+k+'"'+(S.acc[k]?' open':'')+'><summary><span>'+title+'</span><span class="muted small">'+info+'</span></summary>'+body+'</details>'}
+function accHTML(k,title,info,body,force,def){const o=force||(S.acc[k]===undefined?!!def:S.acc[k]);return '<details class="acc" data-k="'+k+'"'+(force?' data-f="1"':'')+(o?' open':'')+'><summary><span>'+title+'</span><span class="muted small">'+info+'</span></summary>'+body+'</details>'}
 function uRecv(){
   const el=$('#r-prod');if(!el)return;const cur=el.value;
-  el.innerHTML=S.stock.length?['textile','bijou','elec'].map(c=>{const l=S.stock.filter(s=>s.cat===c).sort((a,b)=>a.label.localeCompare(b.label,'fr'));
+  el.innerHTML=S.stock.length?Object.keys(CAT).map(c=>{const l=S.stock.filter(s=>s.cat===c).sort((a,b)=>a.label.localeCompare(b.label,'fr'));
     return l.length?'<optgroup label="'+CAT[c].label+'">'+l.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.label)+' ('+s.qty+')</option>').join('')+'</optgroup>':''}).join(''):'<option value="">Aucun article : créez-en un d’abord</option>';
   if(cur)el.value=cur;
 }
 function uStock(){
   if(!$('#s-list'))return;
   const canE=S.admin||S.sup;
-  const f=[['all','Tous'],['textile','Textile'],['bijou','Bijouterie'],['elec','Électronique'],['alerte','Alertes']];
+  const f=[['all','Tous'],['textile','Textile'],['bijou','Bijouterie'],['elec','Électronique'],['autre','Autre'],['alerte','Alertes']];
   $('#s-chips').innerHTML=f.map(x=>'<button class="'+(S.sf===x[0]?'on':'')+'" data-act="sfilter" data-v="'+x[0]+'">'+x[1]+'</button>').join('');
   let l=S.stock.slice();
   if(S.sf==='alerte')l=l.filter(s=>s.qty<=2);else if(S.sf!=='all')l=l.filter(s=>s.cat===S.sf);
   l.sort((a,b)=>a.label.localeCompare(b.label,'fr'));
   const row=s=>(canE?'<button class="rowi" data-act="stockedit" data-id="'+esc(s.id)+'">':'<div class="rowi" style="cursor:default">')+'<span class="t">'+esc(s.label)+'</span><span class="r big">'+s.qty+'</span>'+
     '<span class="muted small">'+CAT[s.cat].label+(canE?' · achat '+ar(s.buy):'')+'</span><span class="r">'+stBadge(s.qty)+'</span>'+(canE?'</button>':'</div>');
-  $('#s-list').innerHTML=l.length?['textile','bijou','elec'].map(c=>{const m=l.filter(s=>s.cat===c);
+  $('#s-list').innerHTML=l.length?Object.keys(CAT).map(c=>{const m=l.filter(s=>s.cat===c);
     return m.length?accHTML('st-'+c,CAT[c].label,m.length+' article'+(m.length>1?'s':''),'<div class="rows">'+m.map(row).join('')+'</div>'):''}).join(''):
     '<div class="empty">'+(S.stock.length?'Aucun produit dans ce filtre.':'Le stock est vide. L’administrateur doit créer le premier article.')+'</div>';
   uRecv();uRef();
 }
 /* Catalogue : produits à vendre par catégorie, avec le prix de vente de référence */
-function sellRef(s){if(s.sell>0)return{v:s.sell,last:false};let b=null;S.sales.forEach(x=>{if(x.key===s.key&&(!b||x.ts>b.ts))b=x});return b?{v:b.price,last:true}:null}
+function sellRef(s){if(s.sell>0)return{v:s.sell,last:false};if(!S.admin)return null;let b=null;S.sales.forEach(x=>{if(x.key===s.key&&(!b||x.ts>b.ts))b=x});return b?{v:b.price,last:true}:null}
+function refSpan(s){const r=sellRef(s);return r?'<span>Prix de référence '+ar(r.v)+'</span>':''}
 function uRef(){
   const el=$('#s-ref');if(!el)return;
+  const q=norm(S.q||''),qn=(S.q||'').replace(/\s/g,'');
   const by={};S.stock.forEach(s=>{(by[s.cat]=by[s.cat]||[]).push(s)});
-  el.innerHTML=['textile','bijou','elec'].map(c=>{
-    const l=(by[c]||[]).slice().sort((a,b)=>a.label.localeCompare(b.label,'fr'));
+  const h=Object.keys(CAT).map(c=>{
+    let l=(by[c]||[]).slice().sort((a,b)=>a.label.localeCompare(b.label,'fr'));
+    if(q)l=l.filter(s=>norm(s.label).includes(q)||(qn&&String((sellRef(s)||{}).v||'').includes(qn)));
+    if(q&&!l.length)return '';
     return accHTML('rf-'+c,CAT[c].label,l.length+' article'+(l.length>1?'s':''),l.length?'<div class="rows">'+l.map(s=>{const r=sellRef(s);
-      return '<div class="rowi" style="cursor:default"><span class="t">'+esc(s.label)+'</span><span class="num r">'+(r?ar(r.v):'—')+'</span><span class="muted small">'+(r&&r.last?'dernier prix de vente · ':'')+(s.qty>0?s.qty+' en stock':'Rupture')+'</span></div>'}).join('')+'</div>':'<div class="empty">Aucun produit.</div>');
+      return '<div class="rowi" style="cursor:default"><span class="t">'+esc(s.label)+'</span><span class="num r">'+(r?ar(r.v):(S.admin?'—':'Prix non fixé'))+'</span><span class="muted small">'+(r&&r.last?'dernier prix de vente · ':'')+(s.qty>0?s.qty+' en stock':'Rupture')+'</span></div>'}).join('')+'</div>':'<div class="empty">Aucun produit.</div>',!!q);
   }).join('');
+  el.innerHTML=h||'<div class="empty">Aucun article trouvé.</div>';
 }
 /* Fermer la journée */
 const hmOf=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
@@ -1144,7 +1159,7 @@ function uCompte(){
   if(!S.admin){
     if(S.cday===TODAY){const mc=S.closures.find(c=>c.id===TODAY+'_'+S.uid);
       h+='<div class="card">'+(mc?'<div class="sum small"><span>Journée fermée à</span><span class="num">'+hmOf(mc.ts)+'</span></div>':'')+'<button type="button" class="btn" data-act="closeday">'+(mc?'Mettre à jour la fermeture':'Fermer la journée')+'</button></div>'}
-    h+='<div class="card"><div class="sum"><span>Total des ventes</span><span class="num">'+ar(T.rev)+'</span><span>Dépenses du vendeur</span><span class="num">− '+ar(dv)+'</span></div></div>';
+    h+='<div class="card"><div class="sum"><span>Total des ventes</span><span class="num">'+ar(T.rev)+'</span><span>Dépenses du vendeur</span><span class="num">− '+ar(dv)+'</span><div class="line"></div><span style="font-weight:800">Total général</span><span class="fin">'+ar(T.rev-dv)+'</span></div></div>';
     const bv={};ts.forEach(s=>{const o=bv[s.key]=bv[s.key]||{label:s.label,qty:0,rev:0};o.qty+=s.qty;o.rev+=s.price*s.qty});
     const pv=Object.keys(bv).map(k=>bv[k]).sort((a,b)=>b.rev-a.rev);
     h+='<h3>Ventes par produit</h3>'+(pv.length?'<div class="card tblw"><table class="tbl"><thead><tr><th>Produit</th><th>Qté</th><th>Ventes</th></tr></thead><tbody>'+pv.map(o=>'<tr><td style="overflow-wrap:anywhere;min-width:120px">'+esc(o.label)+'</td><td>'+o.qty+'</td><td><b>'+fmt(o.rev)+'</b></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Aucune vente ce jour-là.</div>');
@@ -1154,7 +1169,7 @@ function uCompte(){
   h+=closuresHTML(S.cday);
   h+='<div class="card"><div class="sum"><span>Total des ventes</span><span class="num">'+ar(T.rev)+'</span><span>Coût d’achat</span><span class="num">− '+ar(T.cost)+'</span>'+
     '<span>Marge brute</span><span class="num">'+ar(T.gross)+'</span><span>Dépenses du vendeur</span><span class="num">− '+ar(dv)+'</span><span>Autres dépenses</span><span class="num">− '+ar(T.dep-dv)+'</span>'+
-    '<div class="line"></div><span style="font-weight:800">Bénéfice net</span><span class="fin">'+ar(T.net)+'</span></div></div>';
+    '<div class="line"></div><span style="font-weight:800">Total général (ventes − dépenses)</span><span class="fin">'+ar(T.rev-T.dep)+'</span><div class="line"></div><span style="font-weight:800">Bénéfice net</span><span class="fin">'+ar(T.net)+'</span></div></div>';
   const by={};ts.forEach(s=>{const o=by[s.key]=by[s.key]||{label:s.label,qty:0,rev:0,pr:0};o.qty+=s.qty;o.rev+=s.price*s.qty;o.pr+=(s.price-(s.hasCost?s.cost:0))*s.qty});
   const prods=Object.keys(by).map(k=>by[k]).sort((a,b)=>b.pr-a.pr);
   h+='<h3>Bénéfice par produit</h3>'+(prods.length?'<div class="card tblw"><table class="tbl"><thead><tr><th>Produit</th><th>Qté</th><th>Ventes</th><th>Bénéfice</th></tr></thead><tbody>'+
@@ -1245,7 +1260,7 @@ function saleSheet(s){S.sheet={t:'sale',id:s.id};S.confirm=false;
     '<div class="field"><label for="sh-price">Prix de vente unitaire (Ar)</label><select id="sh-price">'+priceOpts(s.price)+'</select></div>'+
     '<button class="btn" data-act="salesave">Enregistrer le prix</button><button class="btn danger" data-act="saledel">Annuler cette vente</button><button class="btn ghost" data-act="close">Fermer</button>')}
 function stockSheet(s){S.sheet={t:'stock',id:s.id};S.confirm=false;
-  openSheet('<h3 style="margin-top:0">'+esc(s.label)+'</h3><div class="row2"><div class="field"><label for="sh-qty">Quantité en stock</label><input id="sh-qty" type="number" inputmode="numeric" min="0" value="'+s.qty+'"></div>'+
+  openSheet('<h3 style="margin-top:0">Modifier l’article</h3>'+(S.admin?'<div class="field"><label for="sh-name">Nom de l’article</label><input id="sh-name" value="'+esc(s.label)+'" autocomplete="off"></div>':'<p class="muted">'+esc(s.label)+'</p>')+'<div class="row2"><div class="field"><label for="sh-qty">Quantité en stock</label><input id="sh-qty" type="number" inputmode="numeric" min="0" value="'+s.qty+'"></div>'+
     '<div class="field"><label for="sh-buy">Prix d’achat (Ar)</label><input id="sh-buy" type="number" inputmode="numeric" min="0" step="500" value="'+s.buy+'"></div></div>'+
     (S.admin?'<div class="field"><label for="sh-sell">Prix de vente (Ar) · référence</label><input id="sh-sell" type="number" inputmode="numeric" min="0" step="500" value="'+(s.sell||'')+'"></div>':'')+
     '<button class="btn" data-act="stocksave">Enregistrer</button>'+(S.admin?'<button class="btn danger" data-act="stockdel">Supprimer le produit</button>':'')+'<button class="btn ghost" data-act="close">Fermer</button>')}
@@ -1264,6 +1279,9 @@ async function act(a,t){
    case 'closeok':{if(busy)break;busy=true;const d=myDayStats();
      try{await db.collection('closures').doc(TODAY+'_'+S.uid).set({day:TODAY,vid:S.uid,vname:myName(),n:d.n,rev:d.rev,dep:d.dv,ts:Date.now()});closeSheet();toast('Journée fermée')}
      catch(e){toast('Fermeture impossible')}finally{busy=false}break}
+   case 'impgo':impGo();break;
+   case 'impclear':S.imp=null;impPrev();break;
+   case 'imptpl':impTpl();break;
    case 'close':closeSheet();break;
    case 'msgdel':{const mid=S.sheet&&S.sheet.t==='msg'?S.sheet.id:null,cid=S.chatId;if(!mid||!cid){closeSheet();break}
      try{await db.collection('chats/'+cid+'/msgs').doc(mid).delete();S.amsgs.delete('chats/'+cid+'/msgs|'+mid);updBadges();closeSheet();toast('Message supprimé')}catch(e){closeSheet();toast('Suppression impossible')}break}
@@ -1288,7 +1306,7 @@ async function act(a,t){
    case 'expdel':try{await db.collection('expenses').doc(id).delete();toast('Dépense supprimée')}catch(e){toast('Suppression impossible')}break;
    case 'stockedit':{if(!(S.admin||S.sup))break;const s=S.stock.find(x=>x.id===id);if(s)stockSheet(s);break}
    case 'saleedit':{if(!S.admin){toast('Vente enregistrée : seul l’administrateur peut la modifier');break}const s=S.sales.find(x=>x.id===id);if(s)saleSheet(s);break}
-   case 'stocksave':{if(!(S.admin||S.sup))break;const up={qty:Math.max(0,Math.round(+$('#sh-qty').value||0)),buy:Math.max(0,Math.round(+$('#sh-buy').value||0))};if(S.admin)up.sell=Math.max(0,Math.round(+$('#sh-sell').value||0));
+   case 'stocksave':{if(!(S.admin||S.sup))break;const up={qty:Math.max(0,Math.round(+$('#sh-qty').value||0)),buy:Math.max(0,Math.round(+$('#sh-buy').value||0))};if(S.admin){up.sell=Math.max(0,Math.round(+$('#sh-sell').value||0));const nm=($('#sh-name').value||'').trim();if(nm)up.label=nm}
      try{await db.collection('stock').doc(S.sheet.id).update(up);closeSheet();toast('Stock mis à jour')}catch(e){toast('Mise à jour impossible')}break}
    case 'stockdel':if(!S.admin)break;if(confirmBtn(t,'Confirmer la suppression'))try{await db.collection('stock').doc(S.sheet.id).delete();closeSheet();toast('Produit supprimé')}catch(e){toast('Suppression impossible')}break;
    case 'salesave':try{await db.collection('sales').doc(S.sheet.id).update({price:+$('#sh-price').value});closeSheet();toast('Prix modifié')}catch(e){toast('Modification impossible')}break;
@@ -1317,7 +1335,100 @@ function msgMenu(id){
   S.sheet={t:'msg',id};
   openSheet('<h3 style="margin-top:0">Supprimer ce message ?</h3><p class="muted" style="margin:0 0 14px;overflow-wrap:anywhere" data-nt>'+esc((m.text||'').slice(0,160))+'</p><div class="ctl"><button type="button" class="btn danger" data-act="msgdel">Supprimer</button><button type="button" class="btn ghost" data-act="close">Annuler</button></div>');
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('acc'))S.acc[d.dataset.k]=d.open},true);
+/* ---------- Import de ventes depuis un fichier Excel / Word ---------- */
+const IMPX='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',IMPM='https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js';
+const impLoad=(u,g)=>window[g]?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=u;sc.onload=()=>window[g]?ok():ko(new Error('lib'));sc.onerror=()=>ko(new Error('lib'));document.head.appendChild(sc)});
+const impNn=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function impNum(v){if(typeof v==='number')return v;let t=String(v==null?'':v).replace(/[\s\u00a0]/g,'').replace(/ar$/i,'');if(!t)return NaN;if(/^\d{1,3}([.,]\d{3})+$/.test(t))t=t.replace(/[.,]/g,'');else t=t.replace(',','.');return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):NaN}
+function impDay(v){
+  if(v==null||v==='')return '';
+  if(typeof v==='number'){if(v>20000&&v<80000&&window.XLSX){const o=XLSX.SSF.parse_date_code(v);return o?o.y+'-'+pad(o.m)+'-'+pad(o.d):'x'}return 'x'}
+  const t=String(v).trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(!m){m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;m=[0,y,m[2],m[1]]}}
+  if(!m)return 'x';const y=+m[1],mo=+m[2],d=+m[3];
+  if(mo<1||mo>12||d<1||d>31||y<2000)return 'x';
+  const dt=new Date(y,mo-1,d);if(dt.getMonth()!==mo-1)return 'x';
+  return y+'-'+pad(mo)+'-'+pad(d);
+}
+async function impRead(f){
+  const n=f.name.toLowerCase();
+  if(/\.(xlsx|xls|csv)$/.test(n)){await impLoad(IMPX,'XLSX');const wb=XLSX.read(await f.arrayBuffer(),{type:'array',codepage:65001});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+  if(/\.docx$/.test(n)){await impLoad(IMPM,'mammoth');const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});const d=new DOMParser().parseFromString(r.value,'text/html');const rows=[];
+    d.querySelectorAll('tr').forEach(tr=>rows.push([].map.call(tr.children,c=>c.textContent.trim())));
+    if(!rows.length)d.querySelectorAll('p').forEach(p=>{const t=p.textContent.trim();if(t)rows.push(t.split(/\t|;|\|/).map(x=>x.trim()))});
+    return rows}
+  throw new Error('format');
+}
+function impParse(rows){
+  const H={date:/^(date|jour)/,art:/^(article|produit|designation|nom|libelle)/,qty:/^(qt|quant|nb|nbr|nombre)/,price:/^(prix|pu|p\.u|tarif)/};
+  let hi=-1,col={};
+  for(let i=0;i<Math.min(rows.length,6);i++){const c={};(rows[i]||[]).forEach((x,j)=>{const t=impNn(x);for(const k in H)if(c[k]===undefined&&H[k].test(t))c[k]=j});if(c.art!==undefined&&Object.keys(c).length>=2){hi=i;col=c;break}}
+  let start=hi+1;
+  if(hi<0){const r0=rows.find(r=>r&&r.some(x=>String(x).trim()))||[];const d0=impDay(r0[0]);const hasD=d0!==''&&d0!=='x'&&r0.length>=4;col=hasD?{date:0,art:1,qty:2,price:3}:{art:0,qty:1,price:2};start=0}
+  const out=[];
+  for(let i=start;i<rows.length;i++){const r=rows[i]||[];if(!r.some(x=>String(x).trim()!==''))continue;
+    out.push({n:i+1,art:String(r[col.art]==null?'':r[col.art]).trim(),qty:col.qty===undefined?'':r[col.qty],price:col.price===undefined?'':r[col.price],date:col.date===undefined?'':r[col.date]})}
+  return out;
+}
+function impBuild(rows){
+  const items=[],left={};
+  rows.forEach(r=>{
+    const it={n:r.n,name:r.art};items.push(it);
+    if(!r.art){it.err='article manquant';return}
+    const q=r.qty===''||r.qty==null?1:impNum(r.qty);
+    if(!(q>=1)||q!==Math.round(q)){it.err='quantité invalide';return}
+    it.qty=q;
+    const d=impDay(r.date);if(d==='x'){it.err='date illisible';return}
+    it.day=d||TODAY;if(it.day>TODAY){it.err='date dans le futur';return}
+    const k=impNn(r.art);
+    let st=S.stock.find(x=>impNn(x.label)===k);
+    if(!st){const c=S.stock.filter(x=>{const l=impNn(x.label);return l&&(l.includes(k)||k.includes(l))});if(c.length===1)st=c[0]}
+    if(st){it.st=st;it.prod={cat:st.cat,group:st.group,sub:st.sub,detail:st.detail,key:st.key,label:st.label}}
+    else{const key=['autre','art-o','',norm(r.art)].join('|');it.autre=true;it.st=S.stock.find(x=>x.key===key)||null;
+      it.prod={cat:'autre',group:'art-o',sub:'',detail:r.art,key,label:r.art}}
+    let pr=r.price===''||r.price==null?NaN:impNum(r.price);
+    if(!(pr>0)){const ref=it.st?sellRef(it.st):null;if(ref)pr=ref.v}
+    if(!(pr>0)){it.err='prix manquant';return}
+    it.pr=Math.round(pr);
+    if(it.st){if(left[it.st.id]===undefined)left[it.st.id]=it.st.qty;if(left[it.st.id]<q){it.err='stock insuffisant (reste '+left[it.st.id]+')';return}left[it.st.id]-=q}
+  });
+  return items;
+}
+function impPrev(){
+  const el=$('#imp-prev');if(!el)return;const L=S.imp;if(!L){el.innerHTML='';return}
+  const ok=L.filter(x=>!x.err),bad=L.length-ok.length,au=ok.filter(x=>x.autre).length;
+  el.innerHTML='<div class="sum small" style="margin:12px 0"><span>Ventes à enregistrer</span><span class="num">'+ok.length+'</span><span>Total</span><span class="num">'+ar(sum(ok,x=>x.qty*x.pr))+'</span>'+(au?'<span>Classées dans « Autre »</span><span class="num">'+au+'</span>':'')+(bad?'<span>Lignes ignorées</span><span class="num">'+bad+'</span>':'')+'</div>'+
+    '<div class="rows" style="margin-bottom:10px">'+L.map(x=>'<div class="rowi" style="cursor:default"><span class="t">'+esc(x.name||'(vide)')+(x.autre?' <span class="badge">Autre</span>':'')+'</span><span class="num r">'+(x.err?'—':ar(x.qty*x.pr))+'</span><span class="muted small">'+(x.err?'Ligne '+x.n+' ignorée : '+x.err:x.day.slice(8,10)+'/'+x.day.slice(5,7)+'/'+x.day.slice(0,4)+' · '+x.qty+' × '+ar(x.pr))+'</span></div>').join('')+'</div>'+
+    '<div class="ctl">'+(ok.length?'<button type="button" class="btn" data-act="impgo">Enregistrer '+ok.length+' vente'+(ok.length>1?'s':'')+'</button>':'')+'<button type="button" class="btn ghost" data-act="impclear">Annuler</button></div>';
+}
+async function impGo(){
+  if(busy||!S.imp)return;const ok=S.imp.filter(x=>!x.err);if(!ok.length)return;
+  busy=true;let n=0;const dec={};
+  try{
+    for(let i=0;i<ok.length;i++){const x=ok[i],p=x.prod,st=x.st;
+      await db.collection('sales').doc().set({cat:p.cat,group:p.group,sub:p.sub,detail:p.detail,key:p.key,label:p.label,qty:x.qty,price:x.pr,cost:st?st.buy:0,hasCost:!!st,day:x.day,ts:x.day===TODAY?Date.now()+i:new Date(x.day+'T12:00:00').getTime()+i*1000,vid:S.uid||'',vname:myName()});
+      if(st)dec[st.id]=(dec[st.id]||0)+x.qty;n++}
+    for(const id in dec){const st=S.stock.find(y=>y.id===id);if(st)await db.collection('stock').doc(id).update({qty:Math.max(0,st.qty-dec[id])})}
+    S.imp=null;impPrev();toast(n+' vente'+(n>1?'s':'')+' enregistrée'+(n>1?'s':''));
+  }catch(e){if(n){S.imp=null;impPrev()}toast(n?'Import interrompu après '+n+' vente(s). Vérifiez la liste des ventes.':'Enregistrement impossible. Réessayez.')}
+  busy=false;
+}
+async function impTpl(){
+  try{await impLoad(IMPX,'XLSX');const ws=XLSX.utils.aoa_to_sheet([['Date','Article','Quantité','Prix unitaire'],[TODAY.split('-').reverse().join('/'),'Lampe solaire',2,15000]]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Ventes');XLSX.writeFile(wb,'modele-ventes-boutik-n-dina.xlsx')}
+  catch(e){toast('Téléchargement impossible : connexion internet nécessaire')}
+}
+document.addEventListener('change',async e=>{
+  const t=e.target;if(!t||t.id!=='imp-file')return;const f=t.files&&t.files[0];t.value='';if(!f)return;
+  const el=$('#imp-prev');if(el)el.innerHTML='<div class="muted small" style="margin-top:10px">Lecture du fichier…</div>';
+  try{const rows=await impRead(f),parsed=impParse(rows);
+    if(!parsed.length){S.imp=null;impPrev();toast('Aucune ligne trouvée dans le fichier');return}
+    if(parsed.length>300){S.imp=null;impPrev();toast('Fichier trop long : 300 lignes maximum');return}
+    S.imp=impBuild(parsed);impPrev();
+  }catch(err){S.imp=null;impPrev();toast(err&&err.message==='format'?'Format non pris en charge : utilisez .xlsx, .csv ou .docx':'Lecture impossible : internet nécessaire ou fichier illisible')}
+});
+
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('acc')&&!d.dataset.f)S.acc[d.dataset.k]=d.open},true);
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='s-q'){S.q=e.target.value;uRef()}});
 let lpT=null,lpX=0,lpY=0;
 const lpStop=()=>{clearTimeout(lpT);lpT=null};
 document.addEventListener('pointerdown',e=>{
